@@ -1,0 +1,20 @@
+{
+  "name": "zeno-mart-card",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "5.3.0",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
