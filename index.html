@@ -17,15 +17,15 @@
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 6px !important;
+        gap: 8px !important;
       }
       .owner-avatar {
-        width: 54px !important;
-        height: 54px !important;
+        width: 86px !important;
+        height: 86px !important;
         padding: 0 !important;
         border: none !important;
         outline: none !important;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
         background: transparent !important;
         border-radius: 50% !important;
         overflow: hidden !important;
@@ -55,7 +55,7 @@
         margin: 0 !important;
         text-align: center !important;
         font-weight: 700 !important;
-        font-size: 10px !important;
+        font-size: 11px !important;
         letter-spacing: 0.08em !important;
         color: #374151 !important;
         text-transform: uppercase !important;
@@ -95,3 +95,194 @@
         <path d="M15.9 14.2c-.6-.7-2-.8-2.8 0-1.5 1.4-2.2 3.5-1.4 6 1.3 4.8 7.3 10.6 12.3 12.5 3.2 1.2 6.6.8 8-1 1-1.3 1-2.5.4-3l-4.6-2.5c-.7-.4-1.2-.3-1.7.3l-1.6 1.8c-.3.4-.8.3-1.3 0-3.5-1.6-5.7-4.1-6.7-6.3-.3-.5-.2-.8.2-1.2l1.2-1.4c.3-.4.3-.8.1-1.3z" fill="#21c86a" />
       </symbol>
       <symbol id="icon-channel" viewBox="0 0 48 48">
+        <use href="#icon-whatsapp" />
+        <circle cx="37" cy="36" r="9" fill="#fff" />
+        <path d="M36 33v7m6-8v6m-6-5 6-1" fill="none" stroke="#148449" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        <ellipse cx="34.7" cy="40" rx="2.3" ry="1.6" fill="#148449" />
+        <ellipse cx="40.7" cy="38" rx="2.3" ry="1.6" fill="#148449" />
+      </symbol>
+      <symbol id="icon-tiktok" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#08090a" />
+        <path id="tiktok-note" d="M26.5 12h3.6a7 7 0 0 0 6 6.1v3.5a10 10 0 0 1-6-2v9.2a7 7 0 1 1-7-7v3.6a3.4 3.4 0 1 0 3.4 3.4z" />
+        <use href="#tiktok-note" x="-1.2" y="1" fill="#26f4ee" />
+        <use href="#tiktok-note" x="1" y="1.1" fill="#ff325f" />
+        <use href="#tiktok-note" fill="#fff" />
+      </symbol>
+      <symbol id="icon-facebook" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#1877ed" />
+        <path d="M27.1 38V25.5h4.2l.7-5h-4.9v-3.2c0-1.4.4-2.4 2.5-2.4H32v-4.4c-.5-.1-1.9-.3-3.7-.3-3.8 0-6.4 2.3-6.4 6.5v3.8h-4.2v5h4.2V38z" fill="#fff" />
+      </symbol>
+      <symbol id="icon-instagram" viewBox="0 0 48 48">
+        <defs><linearGradient id="instagram-colors" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#f58a38" /><stop offset=".48" stop-color="#d82c74" /><stop offset="1" stop-color="#8c2899" /></linearGradient></defs>
+        <rect x="5.5" y="5.5" width="37" height="37" rx="11" fill="none" stroke="url(#instagram-colors)" stroke-width="4" />
+        <circle cx="24" cy="24" r="8.3" fill="none" stroke="url(#instagram-colors)" stroke-width="4" />
+        <circle cx="34.7" cy="13.5" r="2.6" fill="#9b2c90" />
+      </symbol>
+      <symbol id="icon-youtube" viewBox="0 0 48 48">
+        <rect x="1" y="9" width="46" height="30" rx="9" fill="#ff0606" />
+        <path d="m20 17.5 11.5 6.5L20 30.5z" fill="#fff" />
+      </symbol>
+    </svg>
+
+    <main class="business-card" aria-labelledby="brand-name">
+      <header class="brand">
+        <div class="brand-visuals">
+          <div class="owner">
+            <div class="owner-avatar">
+              <img id="owner-image" src="/img/1769882143362_1.jpg" alt="Zeno Mart Store Owner" />
+            </div>
+            <p class="owner-label">STORE OWNER</p>
+          </div>
+          <div class="brand-tile">
+            <img src="/img/zeno-mark.png" width="138" height="116" alt="" />
+          </div>
+        </div>
+        <h1 id="brand-name">ZENO MART</h1>
+        <p class="brand-status"><span aria-hidden="true"></span>Official Store &amp; Social Hub</p>
+      </header>
+
+      <section class="connections" aria-labelledby="connect-title">
+        <h2 id="connect-title">CONNECT &amp; SHOP WITH US</h2>
+        <p class="connect-guide"><svg aria-hidden="true"><use href="#icon-down" /></svg> Tap a box below to visit Zeno Mart’s official store &amp; social accounts</p>
+
+        <div class="link-grid">
+          <a class="link-card daraz" href="https://s.daraz.pk/s.2i6vE" target="_blank" rel="noopener noreferrer" aria-label="Search Daraz for Zeno Mart (opens in a new tab)">
+            <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
+            <svg class="service-icon" aria-hidden="true"><use href="#icon-daraz" /></svg>
+            <span class="service-name">Daraz</span>
+            <span class="service-detail">Official Store</span>
+            <span class="service-action">Shop Now <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="link-card whatsapp" href="https://wa.me/923216728139" target="_blank" rel="noopener noreferrer">
+            <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
+            <svg class="service-icon" aria-hidden="true"><use href="#icon-whatsapp" /></svg>
+            <span class="service-name">WhatsApp</span>
+            <span class="service-detail">Chat Directly</span>
+            <span class="service-action">Message <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="link-card whatsapp" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank" rel="noopener noreferrer">
+            <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
+            <svg class="service-icon" aria-hidden="true"><use href="#icon-channel" /></svg>
+            <span class="service-name">Channel</span>
+            <span class="service-detail">WhatsApp Updates</span>
+            <span class="service-action">Join Channel <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="link-card tiktok" href="https://www.tiktok.com/@zenomart.official" target="_blank" rel="noopener noreferrer">
+            <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
+            <svg class="service-icon" aria-hidden="true"><use href="#icon-tiktok" /></svg>
+            <span class="service-name">TikTok</span>
+            <span class="service-detail">@zenomart.official</span>
+            <span class="service-action">Watch <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="link-card facebook" href="https://www.facebook.com/search/pages/?q=Zeno%20Mart" target="_blank" rel="noopener noreferrer" aria-label="Find Zeno Mart pages on Facebook (opens in a new tab)">
+            <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
+            <svg class="service-icon" aria-hidden="true"><use href="#icon-facebook" /></svg>
+            <span class="service-name">Facebook</span>
+            <span class="service-detail">Official Page</span>
+            <span class="service-action">Visit Page <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="link-card instagram" id="instagram-link" href="https://www.instagram.com/zenomart.official/" target="_blank" rel="noopener noreferrer">
+            <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
+            <svg class="service-icon" aria-hidden="true"><use href="#icon-instagram" /></svg>
+            <span class="service-name">Instagram</span>
+            <span class="service-detail">@zenomart.official</span>
+            <span class="service-action">Follow <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="link-card youtube" href="https://www.youtube.com/@zenomart.official" target="_blank" rel="noopener noreferrer">
+            <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
+            <svg class="service-icon" aria-hidden="true"><use href="#icon-youtube" /></svg>
+            <span class="service-name">YouTube</span>
+            <span class="service-detail">@zenomart.official</span>
+            <span class="service-action">Subscribe &amp; Watch <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </section>
+
+      <footer class="card-actions" aria-label="Card actions">
+        <button class="card-button primary" id="share-card" type="button">
+          <svg aria-hidden="true"><use href="#icon-share" /></svg><span id="share-label">SHARE CARD</span>
+        </button>
+        <button class="card-button secondary" id="show-qr" type="button" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#icon-qr" /></svg>QR Code
+        </button>
+        <span class="visually-hidden" id="share-status" role="status"></span>
+      </footer>
+    </main>
+
+    <dialog class="card-dialog" id="card-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+      <div class="dialog-body">
+        <form method="dialog">
+          <button class="dialog-close" type="submit" aria-label="Close dialog"><svg aria-hidden="true"><use href="#icon-close" /></svg></button>
+        </form>
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-description"></p>
+        <img id="qr-image" class="qr-image" width="216" height="216" alt="QR code for the Zeno Mart business card" hidden />
+        <label class="visually-hidden" for="share-url">Card link</label>
+        <input id="share-url" type="url" readonly hidden />
+        <a class="card-button secondary dialog-action" id="download-qr" download="zeno-mart-card.png" hidden>Save QR code</a>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const shareBtn = document.getElementById("share-card");
+        const shareLabel = document.getElementById("share-label");
+        const qrBtn = document.getElementById("show-qr");
+        const dialog = document.getElementById("card-dialog");
+        const dialogTitle = document.getElementById("dialog-title");
+        const dialogDesc = document.getElementById("dialog-description");
+        const qrImg = document.getElementById("qr-image");
+        const shareUrlInput = document.getElementById("share-url");
+        const downloadQr = document.getElementById("download-qr");
+        const cardUrl = window.location.href;
+
+        if (shareBtn) {
+          shareBtn.addEventListener("click", async function () {
+            if (navigator.share) {
+              try {
+                await navigator.share({
+                  title: "ZENO MART — Official Store & Social Hub",
+                  text: "Shop Zeno Mart and connect with our official accounts:",
+                  url: cardUrl
+                });
+                return;
+              } catch (e) {}
+            }
+            if (navigator.clipboard) {
+              await navigator.clipboard.writeText(cardUrl);
+              if (shareLabel) {
+                shareLabel.textContent = "LINK COPIED!";
+                setTimeout(() => { shareLabel.textContent = "SHARE CARD"; }, 2000);
+              }
+            } else {
+              dialogTitle.textContent = "Share Zeno Mart Card";
+              dialogDesc.textContent = "Copy the link below to share:";
+              qrImg.hidden = true;
+              downloadQr.hidden = true;
+              shareUrlInput.value = cardUrl;
+              shareUrlInput.hidden = false;
+              dialog.showModal();
+            }
+          });
+        }
+
+        if (qrBtn && dialog) {
+          qrBtn.addEventListener("click", function () {
+            const qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(cardUrl);
+            dialogTitle.textContent = "Scan QR Code";
+            dialogDesc.textContent = "Scan to open Zeno Mart Official Store & Social Hub";
+            shareUrlInput.hidden = true;
+            qrImg.src = qrApiUrl;
+            qrImg.hidden = false;
+            downloadQr.href = qrApiUrl;
+            downloadQr.target = "_blank";
+            downloadQr.hidden = false;
+            dialog.showModal();
+          });
+        }
+      });
+    </script>
+  </body>
+                                                                                                                                    </html>
+          
