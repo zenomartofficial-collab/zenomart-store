@@ -11,6 +11,29 @@
     <meta property="og:title" content="ZENO MART — Official Store &amp; Social Hub" />
     <meta property="og:description" content="Shop Zeno Mart and find its social accounts in one shareable digital business card." />
     <link rel="icon" type="image/png" href="/img/zeno-mark.png" />
+    <style>
+      .owner-avatar {
+        width: 84px !important;
+        height: 84px !important;
+        border-radius: 50% !important;
+        overflow: hidden !important;
+        position: relative !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 auto !important;
+      }
+      .owner-avatar img#owner-image {
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 100% !important;
+        min-height: 100% !important;
+        object-fit: cover !important;
+        object-position: center top !important;
+        border-radius: 50% !important;
+        display: block !important;
+      }
+    </style>
   </head>
   <body>
     <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -78,7 +101,7 @@
         <div class="brand-visuals">
           <div class="owner">
             <div class="owner-avatar">
-              <img id="owner-image" src="/img/1769882143362_1.jpg" width="138" height="116" alt="Zeno Mart Store Owner" style="width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 50%;" />
+              <img id="owner-image" src="/img/1769882143362_1.jpg" alt="Zeno Mart Store Owner" />
               <span class="owner-check" aria-hidden="true"><svg><use href="#icon-check" /></svg></span>
             </div>
             <p class="owner-label">STORE OWNER</p>
@@ -174,6 +197,65 @@
     </dialog>
 
     <script type="module" src="/src/main.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const shareBtn = document.getElementById("share-card");
+        const shareLabel = document.getElementById("share-label");
+        const qrBtn = document.getElementById("show-qr");
+        const dialog = document.getElementById("card-dialog");
+        const dialogTitle = document.getElementById("dialog-title");
+        const dialogDesc = document.getElementById("dialog-description");
+        const qrImg = document.getElementById("qr-image");
+        const shareUrlInput = document.getElementById("share-url");
+        const downloadQr = document.getElementById("download-qr");
+        const cardUrl = window.location.href;
+
+        if (shareBtn) {
+          shareBtn.addEventListener("click", async function () {
+            if (navigator.share) {
+              try {
+                await navigator.share({
+                  title: "ZENO MART — Official Store & Social Hub",
+                  text: "Shop Zeno Mart and connect with our official accounts:",
+                  url: cardUrl
+                });
+                return;
+              } catch (e) {}
+            }
+            if (navigator.clipboard) {
+              await navigator.clipboard.writeText(cardUrl);
+              if (shareLabel) {
+                shareLabel.textContent = "LINK COPIED!";
+                setTimeout(() => { shareLabel.textContent = "SHARE CARD"; }, 2000);
+              }
+            } else {
+              dialogTitle.textContent = "Share Zeno Mart Card";
+              dialogDesc.textContent = "Copy the link below to share:";
+              qrImg.hidden = true;
+              downloadQr.hidden = true;
+              shareUrlInput.value = cardUrl;
+              shareUrlInput.hidden = false;
+              dialog.showModal();
+            }
+          });
+        }
+
+        if (qrBtn && dialog) {
+          qrBtn.addEventListener("click", function () {
+            const qrApiUrl = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(cardUrl);
+            dialogTitle.textContent = "Scan QR Code";
+            dialogDesc.textContent = "Scan to open Zeno Mart Official Store & Social Hub";
+            shareUrlInput.hidden = true;
+            qrImg.src = qrApiUrl;
+            qrImg.hidden = false;
+            downloadQr.href = qrApiUrl;
+            downloadQr.target = "_blank";
+            downloadQr.hidden = false;
+            dialog.showModal();
+          });
+        }
+      });
+    </script>
   </body>
-  </html>
-  
+					</html>
+					
