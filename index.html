@@ -1804,7 +1804,29 @@
              '<a class="zm-chat-link" href="https://www.facebook.com/share/1AUCCG8dK5/" target="_blank">📘 Facebook</a>' +
              '<a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">📸 Instagram</a>' +
              '<a class="zm-chat-link" href="
-  
+<!-- ==================== ZENO MART WHATSAPP PHOTO + DIGITAL CARD V13 (APPEND BELOW V12) ==================== -->
+<script>
+(function() {
+  const siteUrl = window.location.origin;
+  const waText = siteUrl + "\nZeno Mart Digital Card\nالسلام علیکم";
+
+  document.addEventListener('click', function(e) {
+    const link = e.target.closest('a[href*="wa.me/"]');
+    if (!link) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    const href = link.getAttribute('href') || '';
+    const phone = href.includes('923116728139') ? '923116728139' : '923216728139';
+    const finalUrl = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(waText);
+
+    window.open(finalUrl, '_blank');
+  }, true);
+})();
+</script>
+<!-- ==================== ZENO MART WHATSAPP PHOTO + DIGITAL CARD V13 END ==================== -->
+    
   </body>
           </html>
               
