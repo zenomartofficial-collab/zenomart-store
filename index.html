@@ -1012,6 +1012,206 @@
   })();
 </script>
 <!-- ==================== ZENO MART AI UPGRADE PATCH END ==================== -->
+<!-- ==================== ZENO MART REAL-HUMAN AI V3 (APPEND AT BOTTOM) ==================== -->
+<style>
+  #zmQuickChips, .zm-quick-chips { display: none !important; }
+  #zmChatWindow .zm-chat-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    padding: 5px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important;
+  }
+</style>
+
+<script>
+(function() {
+  // 1. Exact, straight, crisp ZM Monogram Logo matching main card
+  const avatarBox = document.querySelector('#zmChatWindow .zm-chat-avatar');
+  if (avatarBox) {
+    avatarBox.innerHTML = `
+      <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+        <path d="M22 24H106L62 96H104V116H24L68 44H22V24Z" stroke="#000000" stroke-width="9" stroke-linejoin="miter"/>
+        <path d="M84 74L104 94L154 24H172V116H152V56L104 118L70 86L84 74Z" fill="#ffffff" stroke="#000000" stroke-width="9" stroke-linejoin="miter"/>
+      </svg>
+    `;
+  }
+
+  // 2. Ensure bottom quick chips stay completely hidden
+  document.querySelectorAll('#zmQuickChips, .zm-quick-chips').forEach(el => el.remove());
+
+  const msgBox = document.getElementById('zmChatMessages');
+  const statusEl = document.querySelector('#zmChatWindow .zm-chat-bot-status');
+  const oldForm = document.getElementById('zmChatForm');
+  if (!msgBox || !oldForm) return;
+
+  // Clean natural welcome message
+  if (msgBox.firstElementChild) {
+    msgBox.firstElementChild.innerHTML =
+      'Assalam-o-Alaikum! 👋 Main <b>Zeno Mart</b> ka AI Assistant hoon.<br>' +
+      'Aap mujh se Urdu, Roman English ya English mein kuch bhi pooch sakte hain!';
+  }
+
+  // Clone form to attach our upgraded human-like AI engine
+  const form = oldForm.cloneNode(true);
+  oldForm.parentNode.replaceChild(form, oldForm);
+  const input = form.querySelector('#zmChatInput');
+  input.placeholder = 'Message likhein...';
+
+  let chatLang = 'roman'; // 'en' or 'roman'
+
+  function appendMsg(html, sender) {
+    const div = document.createElement('div');
+    div.className = 'zm-msg ' + sender;
+    div.innerHTML = html;
+    msgBox.appendChild(div);
+    msgBox.scrollTop = msgBox.scrollHeight;
+  }
+
+  function getOwnerImg() {
+    const img = document.querySelector('.owner-avatar-wrap img, .owner img, img[alt*="Owner" i]');
+    return img ? img.src : 'owner.jpg';
+  }
+
+  function smartHumanReply(raw) {
+    const q = raw.toLowerCase().trim();
+
+    // Language switch detection
+    if (q.includes('english main') || q.includes('in english') || q.includes('speak english') || q.includes('talk in english') || q.includes('english mein')) {
+      chatLang = 'en';
+      return 'Sure! 😊 I will talk to you in English now. How can I help you with <b>Zeno Mart</b> today? You can ask for store links, owner info, QR code, or delivery details!';
+    }
+    if (q.includes('urdu main') || q.includes('urdu mein') || q.includes('roman')) {
+      chatLang = 'roman';
+      return 'Bilkul! 😊 Ab hum Urdu / Roman English mein baat karte hain. Batayein main aap ki kya madad kar sakta hoon?';
+    }
+
+    // Casual human conversation ("Yar kader ho", "kya haal hai", "kon ho")
+    if (q.includes('kader') || q.includes('kidhar') || q.includes('kidr') || q.includes('kahan') || q.includes('where are you')) {
+      return chatLang === 'en'
+        ? 'I am right here at <b>Zeno Mart</b> online desk to help you! 😊 Tell me what you need.'
+        : 'Yar yahin <b>Zeno Mart</b> par online hoon aap ki khidmat ke liye! 😊 Batao kya kaam hai?';
+    }
+    if (q.includes('how are you') || q.includes('kya haal') || q.includes('kia hal') || q.includes('kesy ho') || q.includes('kaise ho') || q.includes('کیسے ہو')) {
+      return chatLang === 'en'
+        ? 'I am doing great, thank you for asking! 😊 How are you? Let me know if you need any links or store info.'
+        : 'Alhamdulillah bilkul fit! 😊 Aap sunao kaise ho? Store ke kisi link ya product ke bare mein poochhna ho to batao.';
+    }
+    if (q.includes('who are you') || q.includes('kon ho') || q.includes('kaun ho') || q.includes('tum kon')) {
+      return chatLang === 'en'
+        ? 'I am the official AI Assistant of <b>Zeno Mart</b> (owned by <b>Saqlain</b>). I can share all official links, QR code, owner photo, and order details!'
+        : 'Main <b>Zeno Mart</b> ka official AI Assistant hoon (Store Owner: <b>Saqlain</b>). Main aap ko store ke sare links, QR code, owner ki photo aur order ki maloomat de sakta hoon!';
+    }
+
+    // Greetings
+    if (/^(hi+|hello+|hey+|hy+|hlo+|yo+)\b/.test(q)) {
+      return chatLang === 'en'
+        ? 'Hello! 👋 Welcome to <b>Zeno Mart</b>. How may I assist you today?'
+        : 'Hi! 👋 <b>Zeno Mart</b> mein khush amdeed! Kaise hain aap, kya madad chahiye?';
+    }
+    if (q.includes('salam') || q.includes('slam') || q.includes('aoa') || q.includes('سلام') || q.includes('السلام')) {
+      return 'Walaikum Assalam! 😊 <b>Zeno Mart</b> mein khush amdeed. Ji farmayein, kya maloomat chahiye?';
+    }
+    if (q.includes('thank') || q.includes('thx') || q.includes('shukriya') || q.includes('shukria') || q.includes('شکریہ')) {
+      return chatLang === 'en' ? 'You are very welcome! 😊' : 'Koi baat nahi, you’re always welcome! 😊';
+    }
+    if (q.includes('bye') || q.includes('allah hafiz') || q.includes('اللہ حافظ')) {
+      return chatLang === 'en' ? 'Goodbye! Thanks for visiting Zeno Mart. 👋' : 'Allah Hafiz! 👋 Zeno Mart visit karne ka shukriya.';
+    }
+
+    // Owner Photo
+    if (q.includes('photo') || q.includes('pic') || q.includes('picture') || q.includes('tasveer') || q.includes('تصویر') || q.includes('فوٹو') || q.includes('dp')) {
+      const src = getOwnerImg();
+      return '📸 Yeh <b>Zeno Mart</b> ke owner <b>Saqlain (ثقلین)</b> ki personal photo hai:<br>' +
+             '<img class="zm-chat-media" src="' + src + '" alt="Saqlain" />' +
+             '<a class="zm-chat-link" href="' + src + '" target="_blank">🔍 Open Full Photo</a>';
+    }
+
+    // Owner Info (Saqlain)
+    if (q.includes('owner') || q.includes('saqlain') || q.includes('ثقلین') || q.includes('malik') || q.includes('naam') || q.includes('name')) {
+      return '👤 <b>Zeno Mart</b> ke owner ka naam <b>Saqlain (ثقلین)</b> hai.<br>' +
+             'Direct baat karne ke liye unka personal WhatsApp: <b>0321-6728139</b><br>' +
+             '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Chat with Saqlain</a>';
+    }
+
+    // QR Code & Share
+    if (q.includes('qr') || q.includes('code') || q.includes('scan') || q.includes('کیو آر') || q.includes('share')) {
+      const url = encodeURIComponent(window.location.href);
+      const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + url;
+      return '📱 Yeh <b>Zeno Mart</b> ka official QR Code hai, isay scan ya share kar sakte hain:<br>' +
+             '<img class="zm-chat-media" src="' + qr + '" alt="QR Code" />' +
+             '<button type="button" class="zm-chat-action" onclick="zmShareCardNow()">📤 Share Card</button>' +
+             '<a class="zm-chat-link" href="' + qr + '" target="_blank">⬇️ Save QR</a>';
+    }
+
+    // Individual Links (Daraz, WhatsApp, Channel, TikTok, Instagram, YouTube, Facebook)
+    if (q.includes('daraz') || q.includes('دراز')) {
+      return '🛍️ Official <b>Daraz Store</b> link:<br><a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Open Daraz Store →</a>';
+    }
+    if (q.includes('channel') || q.includes('چینل')) {
+      return '📢 Personal <b>WhatsApp Channel</b> link:<br><a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 Join WhatsApp Channel →</a>';
+    }
+    if (q.includes('whatsapp') || q.includes('wa') || q.includes('واٹس') || q.includes('number') || q.includes('نمبر')) {
+      return '💬 Personal <b>WhatsApp</b> (0321-6728139):<br><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Message on WhatsApp →</a>';
+    }
+    if (q.includes('tiktok') || q.includes('ٹک ٹاک')) {
+      return '🎵 Official <b>TikTok</b> (@zenomart.official):<br><a class="zm-chat-link" href="https://www.tiktok.com/@zenomart.official" target="_blank">🎵 Open TikTok →</a>';
+    }
+    if (q.includes('insta') || q.includes('instagram') || q.includes('انسٹا')) {
+      return '📸 Official <b>Instagram</b> (@zenomart.official):<br><a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">📸 Open Instagram →</a>';
+    }
+    if (q.includes('youtube') || q.includes('yt') || q.includes('یوٹیوب')) {
+      return '▶️ Official <b>YouTube</b> (@zenomart.official):<br><a class="zm-chat-link" href="https://www.youtube.com/@zenomart.official" target="_blank">▶️ Open YouTube →</a>';
+    }
+    if (q.includes('facebook') || q.includes('fb') || q.includes('فیس بک')) {
+      return '📘 Official <b>Facebook</b> Page:<br><a class="zm-chat-link" href="https://www.facebook.com/share/1AUCCG8dK5/" target="_blank">📘 Open Facebook →</a>';
+    }
+
+    // All Links together
+    if (q.includes('link') || q.includes('لنک') || q.includes('all') || q.includes('sare') || q.includes('sab') || q.includes('social')) {
+      return '🔗 <b>Zeno Mart (Saqlain)</b> ke tamam official links:<br>' +
+             '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz Store</a>' +
+             '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Personal WhatsApp</a>' +
+             '<a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 WhatsApp Channel</a>' +
+             '<a class="zm-chat-link" href="https://www.facebook.com/share/1AUCCG8dK5/" target="_blank">📘 Facebook</a>' +
+             '<a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">📸 Instagram</a>' +
+             '<a class="zm-chat-link" href="https://www.tiktok.com/@zenomart.official" target="_blank">🎵 TikTok</a>' +
+             '<a class="zm-chat-link" href="https://www.youtube.com/@zenomart.official" target="_blank">▶️ YouTube</a>';
+    }
+
+    // Products, Order & Delivery
+    if (q.includes('product') || q.includes('item') || q.includes('price') || q.includes('order') || q.includes('delivery') || q.includes('buy') || q.includes('آرڈر') || q.includes('ڈیلیوری')) {
+      return chatLang === 'en'
+        ? '🛒 You can browse all <b>Zeno Mart</b> products on our Daraz Store or order directly via WhatsApp with <b>Cash on Delivery</b> (2–4 working days across Pakistan):<br><a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz Store</a><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 WhatsApp Order</a>'
+        : '🛒 Aap hamare <b>Daraz Store</b> se online order kar sakte hain ya <b>Saqlain</b> ko WhatsApp par message karke direct order book karwa sakte hain. Poore Pakistan mein <b>2 se 4 din</b> mein Cash on Delivery available hai!<br><a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz Store</a><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 WhatsApp Order</a>';
+    }
+
+    // Natural fallback when user writes something unexpected
+    return chatLang === 'en'
+      ? 'Got it! 😊 Tell me specifically what you need—like <b>Daraz link, WhatsApp, Channel, Facebook, Instagram, TikTok, YouTube, QR code,</b> or <b>Owner photo</b>, and I will share it right away!'
+      : 'Ji bilkul! 😊 Aap mujh se kisi bhi link (<b>Daraz, WhatsApp, Channel, Facebook, Instagram, TikTok, YouTube</b>), <b>QR Code</b> ya owner <b>Saqlain</b> ki photo ka pooch sakte hain—bas naam likh kar bhejen!';
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    appendMsg(text, 'user');
+    input.value = '';
+
+    if (statusEl) statusEl.textContent = '● Typing...';
+    setTimeout(() => {
+      if (statusEl) statusEl.textContent = '● Online — Urdu & English';
+      appendMsg(smartHumanReply(text), 'bot');
+    }, 450);
+  });
+})();
+</script>
+<!-- ==================== ZENO MART REAL-HUMAN AI V3 END ==================== -->
     
   </body>
           </html>
