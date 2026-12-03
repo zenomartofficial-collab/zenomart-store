@@ -1535,6 +1535,89 @@
 })();
 </script>
 <!-- ==================== ZENO MART AI AGENT V4 END ==================== -->
+<!-- ==================== ZENO MART AI AGENT V5 (APPEND BELOW V4) ==================== -->
+<style>
+  /* Compact, clear ZM letters close together */
+  #zmChatWindow .zm-chat-avatar {
+    letter-spacing: 0.5px !important;
+    padding: 0 !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+  }
+
+  /* Single-line horizontal scrollable suggestion bar (left-to-right swipe) */
+  .zm-live-suggest.active {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    white-space: nowrap !important;
+    max-height: none !important;
+    padding: 7px 12px !important;
+    gap: 7px !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .zm-live-suggest::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .zm-suggest-pill {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+</style>
+
+<script>
+(function() {
+  // 1. Make Z and M clean and close together
+  const avatarBox = document.querySelector('#zmChatWindow .zm-chat-avatar');
+  if (avatarBox) {
+    avatarBox.textContent = 'ZM';
+  }
+
+  // 2. Ensure all suggestions load in the single horizontal scrollable row on focus/type
+  const input = document.getElementById('zmChatInput');
+  const suggestBox = document.querySelector('.zm-live-suggest');
+  if (!input || !suggestBox) return;
+
+  const fullList = [
+    { label: '🛒 آرڈر کیسے کریں؟', query: 'Order kaise aur kahan se karna hai?' },
+    { label: '🚚 ڈیلیوری ٹائم', query: 'Order kab tak aayega delivery time?' },
+    { label: '⭐ پروڈکٹس اور ریٹ', query: 'Products quality aur rate kya hai?' },
+    { label: '💬 اونر سے WhatsApp رابطہ', query: 'Owner se direct WhatsApp rabta' },
+    { label: '🛍️ Daraz اسٹور', query: 'Daraz store link' },
+    { label: '📢 WhatsApp چینل', query: 'WhatsApp channel link' },
+    { label: '🎥 سوشل اکاؤنٹس اور ویڈیوز', query: 'Social media accounts video links' },
+    { label: '📱 QR Code اور فوٹو', query: 'QR code aur owner photo' },
+    { label: '🤖 آپ کون ہو؟', query: 'Aap kon ho?' }
+  ];
+
+  function updateHorizontalBar() {
+    const q = input.value.toLowerCase().trim();
+    const list = q
+      ? fullList.filter(item => item.label.toLowerCase().includes(q) || item.query.toLowerCase().includes(q))
+      : fullList;
+
+    if (!list.length) {
+      suggestBox.classList.remove('active');
+      return;
+    }
+
+    suggestBox.innerHTML = list.map(item =>
+      `<button type="button" class="zm-suggest-pill" data-q="${item.query}">${item.label}</button>`
+    ).join('');
+    suggestBox.classList.add('active');
+  }
+
+  input.addEventListener('focus', updateHorizontalBar);
+  input.addEventListener('input', updateHorizontalBar);
+})();
+</script>
+<!-- ==================== ZENO MART AI AGENT V5 END ==================== -->
     
   </body>
           </html>
