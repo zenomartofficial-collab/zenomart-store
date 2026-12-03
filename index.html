@@ -801,7 +801,218 @@
   })();
 </script>
 <!-- ==================== ZENO MART AI CHATBOT END (SMART + OWNER + QR) ==================== -->
-          
+<!-- ==================== ZENO MART AI UPGRADE PATCH (APPEND BELOW OLD CODE) ==================== -->
+<style>
+  /* Hide the bottom quick-suggestion chips so user types freely */
+  #zmQuickChips,
+  .zm-quick-chips {
+    display: none !important;
+  }
+
+  /* Crisp, clean white logo box in chat header */
+  #zmChatWindow .zm-chat-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    padding: 5px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+  }
+</style>
+
+<script>
+  (function() {
+    // 1. Replace header avatar with crisp, exact ZM monogram logo
+    const avatarBox = document.querySelector('#zmChatWindow .zm-chat-avatar');
+    if (avatarBox) {
+      avatarBox.innerHTML = `
+        <svg viewBox="0 0 200 150" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+          <!-- Z Shape -->
+          <path d="M18 24H98L56 96H96V116H18L60 44H18V24Z" stroke="#000000" stroke-width="9.5" stroke-linejoin="miter"/>
+          <!-- M Shape -->
+          <path d="M88 76L108 96L158 24H178V116H158V54L108 122L74 88L88 76Z" fill="#ffffff" stroke="#000000" stroke-width="9.5" stroke-linejoin="miter"/>
+        </svg>
+      `;
+    }
+
+    // 2. Remove quick chips bar cleanly
+    const chipsBar = document.getElementById('zmQuickChips');
+    if (chipsBar) chipsBar.remove();
+
+    // 3. Update welcome message to be clean and welcoming
+    const msgContainer = document.getElementById('zmChatMessages');
+    if (msgContainer && msgContainer.firstElementChild) {
+      msgContainer.firstElementChild.innerHTML =
+        'السلام علیکم! 👋 <b>Zeno Mart</b> میں خوش آمدید۔<br>' +
+        'آپ پروڈکٹس، آرڈر، ڈیلیوری ٹائم، اونر یا کسی بھی لنک کے بارے میں اردو، Roman Urdu یا English میں سوال پوچھ سکتے ہیں!';
+    }
+
+    // 4. Replace form submit listener with upgraded smart AI brain
+    const oldForm = document.getElementById('zmChatForm');
+    const oldInput = document.getElementById('zmChatInput');
+    if (!oldForm || !oldInput || !msgContainer) return;
+
+    oldInput.placeholder = 'اپنا سوال لکھیں (Products, Delivery, Order...)';
+
+    // Clone form to cleanly override previous submit handler without deleting old code
+    const newForm = oldForm.cloneNode(true);
+    oldForm.parentNode.replaceChild(newForm, oldForm);
+    const input = newForm.querySelector('#zmChatInput');
+
+    function addSmartMsg(html, sender) {
+      const div = document.createElement('div');
+      div.className = 'zm-msg ' + sender;
+      div.innerHTML = html;
+      msgContainer.appendChild(div);
+      msgContainer.scrollTop = msgContainer.scrollHeight;
+    }
+
+    function getOwnerPhoto() {
+      const img = document.querySelector('.owner-avatar-wrap img, .owner img, img[alt*="Owner" i]');
+      return img ? img.src : 'owner.jpg';
+    }
+
+    function generateSmartReply(raw) {
+      const q = raw.toLowerCase().trim();
+
+      // Greetings (English / SMS)
+      if (/^(hi+|hello+|hey+|hy+|hlo+|yo+)\b/.test(q)) {
+        return 'Hi! 👋 Welcome to <b>Zeno Mart</b>! How can I help you today? آپ پروڈکٹس، ڈیلیوری یا آرڈر کے بارے میں کچھ بھی پوچھ سکتے ہیں۔';
+      }
+
+      // Greetings (Urdu / Salam)
+      if (q.includes('salam') || q.includes('slam') || q.includes('aoa') || q.includes('سلام') || q.includes('السلام')) {
+        return 'وعلیکم السلام ورحمۃ اللہ! 😊 <b>Zeno Mart</b> میں خوش آمدید۔ بتائیں میں آپ کی کیا مدد کر سکتا ہوں؟';
+      }
+
+      // Casual talk
+      if (q.includes('how are you') || q.includes('kya haal') || q.includes('kia hal') || q.includes('kesy ho') || q.includes('kaise ho') || q.includes('کیسے ہو') || q.includes('کیا حال')) {
+        return 'الحمدللہ بالکل ٹھیک! 😊 آپ سنائیں کیسے ہیں؟ <b>Zeno Mart</b> سے شاپنگ یا پروڈکٹس کے بارے میں کوئی بھی سوال پوچھیں۔';
+      }
+
+      if (q.includes('thank') || q.includes('thx') || q.includes('shukriya') || q.includes('shukria') || q.includes('شکریہ')) {
+        return 'You’re most welcome! 😊 مزید کوئی سوال ہو تو ضرور پوچھیں۔';
+      }
+
+      // Products & Items details
+      if (q.includes('product') || q.includes('پروڈکٹ') || q.includes('item') || q.includes('چیز') || q.includes('kya kya') || q.includes('کیا کیا') || q.includes('available') || q.includes('موجود') || q.includes('list') || q.includes('لسٹ') || q.includes('catalog') || q.includes('price') || q.includes('قیمت') || q.includes('rate')) {
+        return '🛍️ <b>Zeno Mart</b> پر روزمرہ استعمال کی بہترین اور معیاری پروڈکٹس، گیجٹس اور اسیسریز دستیاب ہیں۔<br>' +
+               'تمام پروڈکٹس کی تصاویر اور تازہ ترین قیمتیں دیکھنے کے لیے ہمارا <b>Daraz Store</b> وزٹ کریں یا واٹس ایپ پر میسج کریں:<br>' +
+               '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ View Products on Daraz →</a>' +
+               '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Ask Price on WhatsApp →</a>';
+      }
+
+      // Delivery Time & Charges
+      if (q.includes('delivery') || q.includes('ڈیلیوری') || q.includes('deliver') || q.includes('shipping') || q.includes('kitne din') || q.includes('کتنے دن') || q.includes('time') || q.includes('ٹائم') || q.includes('cod') || q.includes('cash on delivery')) {
+        return '🚚 <b>ڈیلیوری کی مکمل تفصیلات:</b><br>' +
+               '• پورے پاکستان میں ہوم ڈیلیوری دستیاب ہے۔<br>' +
+               '• پارسل عام طور پر <b>2 سے 4 کاروباری دنوں</b> میں آپ کے پتے پر پہنچ جاتا ہے۔<br>' +
+               '• <b>Cash on Delivery (COD)</b> کی سہولت موجود ہے (پیسے پارسل ملنے پر ادا کریں)۔';
+      }
+
+      // How & Where to Order
+      if (q.includes('order') || q.includes('آرڈر') || q.includes('kahan se') || q.includes('کہاں سے') || q.includes('kaise') || q.includes('کیسے') || q.includes('buy') || q.includes('خرید') || q.includes('book')) {
+        return '🛒 <b>آرڈر کرنے کے دو آسان طریقے ہیں:</b><br>' +
+               '1️⃣ ہمارے آفیشل <b>Daraz Store</b> سے آن لائن آرڈر کریں۔<br>' +
+               '2️⃣ یا اپنا نام، مکمل پتہ، فون نمبر اور پروڈکٹ کا نام ہمارے <b>WhatsApp</b> پر بھیج کر ڈائریکٹ آرڈر بک کروائیں:<br>' +
+               '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Order via Daraz</a>' +
+               '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Order on WhatsApp</a>';
+      }
+
+      // Return & Exchange Policy
+      if (q.includes('return') || q.includes('واپس') || q.includes('exchange') || q.includes('تبدیل') || q.includes('warranty') || q.includes('گارنٹی') || q.includes('kharab') || q.includes('خراب')) {
+        return '✅ <b>کسٹمر اطمینان پالیسی:</b><br>' +
+               'اگر پارسل میں کوئی مسئلہ ہو یا غلط چیز موصول ہو جائے تو آپ <b>7 دن کے اندر</b> واٹس ایپ پر رابطہ کر کے آسانی سے تبدیل (Exchange) یا واپس کروا سکتے ہیں۔';
+      }
+
+      // Owner Photo
+      if (q.includes('photo') || q.includes('pic') || q.includes('picture') || q.includes('tasveer') || q.includes('تصویر') || q.includes('فوٹو') || q.includes('dp')) {
+        const imgUrl = getOwnerPhoto();
+        return '📸 یہ <b>Zeno Mart</b> کے اسٹور اونر <b>Saqlain (ثقلین)</b> کی تصویر ہے:<br>' +
+               '<img class="zm-chat-media" src="' + imgUrl + '" alt="Saqlain - Store Owner" />' +
+               '<a class="zm-chat-link" href="' + imgUrl + '" target="_blank">🔍 Full Photo Dekhein</a>';
+      }
+
+      // Owner Name & Info
+      if (q.includes('owner') || q.includes('saqlain') || q.includes('ثقلین') || q.includes('malik') || q.includes('naam') || q.includes('name') || q.includes('kon') || q.includes('کون') || q.includes('مالک')) {
+        return '👤 <b>Zeno Mart</b> کے اسٹور اونر کا نام <b>Saqlain (ثقلین)</b> ہے۔<br>' +
+               'آپ براہِ راست ان سے واٹس ایپ (<b>0321-6728139</b>) پر رابطہ کر سکتے ہیں:<br>' +
+               '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Chat with Saqlain →</a>';
+      }
+
+      // QR Code & Share
+      if (q.includes('qr') || q.includes('code') || q.includes('scan') || q.includes('کیو آر') || q.includes('share') || q.includes('شیئر')) {
+        const cardUrl = encodeURIComponent(window.location.href);
+        const qrImg = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + cardUrl;
+        return '📱 یہ <b>Zeno Mart</b> کا آفیشل QR Code ہے:<br>' +
+               '<img class="zm-chat-media" src="' + qrImg + '" alt="Zeno Mart QR Code" />' +
+               '<button type="button" class="zm-chat-action" onclick="zmShareCardNow()">📤 Share Card Link</button>' +
+               '<a class="zm-chat-link" href="' + qrImg + '" target="_blank">⬇️ Download QR</a>';
+      }
+
+      // Daraz
+      if (q.includes('daraz') || q.includes('دراز') || q.includes('shop') || q.includes('store')) {
+        return '🛍️ ہمارا آفیشل <b>Daraz Store</b> لنک:<br><a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Open Daraz Store →</a>';
+      }
+
+      // WhatsApp
+      if (q.includes('whatsapp') || q.includes('wa') || q.includes('واٹس') || q.includes('number') || q.includes('نمبر') || q.includes('contact') || q.includes('رابطہ')) {
+        return '💬 پرسنل واٹس ایپ نمبر: <b>0321-6728139</b><br><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Message on WhatsApp →</a>';
+      }
+
+      // Channel
+      if (q.includes('channel') || q.includes('چینل') || q.includes('offer') || q.includes('آفر') || q.includes('update')) {
+        return '📢 نئی پروڈکٹس اور آفرز کے لیے ہمارا <b>WhatsApp Channel</b> جوائن کریں:<br><a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 Join WhatsApp Channel →</a>';
+      }
+
+      // TikTok / Insta / YouTube / FB
+      if (q.includes('tiktok') || q.includes('ٹک ٹاک')) {
+        return '🎵 آفیشل TikTok: <a class="zm-chat-link" href="https://www.tiktok.com/@zenomart.official" target="_blank">@zenomart.official →</a>';
+      }
+      if (q.includes('insta') || q.includes('instagram') || q.includes('انسٹا')) {
+        return '📸 آفیشل Instagram: <a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">@zenomart.official →</a>';
+      }
+      if (q.includes('youtube') || q.includes('yt') || q.includes('یوٹیوب')) {
+        return '▶️ آفیشل YouTube: <a class="zm-chat-link" href="https://www.youtube.com/@zenomart.official" target="_blank">@zenomart.official →</a>';
+      }
+      if (q.includes('facebook') || q.includes('fb') || q.includes('فیس بک')) {
+        return '📘 آفیشل Facebook: <a class="zm-chat-link" href="https://www.facebook.com/share/1AUCCG8dK5/" target="_blank">Zeno Mart Page →</a>';
+      }
+      if (q.includes('link') || q.includes('لنک') || q.includes('all') || q.includes('سب')) {
+        return '🔗 <b>Zeno Mart</b> کے تمام آفیشل لنکس:<br>' +
+               '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz</a>' +
+               '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 WhatsApp</a>' +
+               '<a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 Channel</a>' +
+               '<a class="zm-chat-link" href="https://www.tiktok.com/@zenomart.official" target="_blank">🎵 TikTok</a>' +
+               '<a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">📸 Instagram</a>' +
+               '<a class="zm-chat-link" href="https://www.youtube.com/@zenomart.official" target="_blank">▶️ YouTube</a>' +
+               '<a class="zm-chat-link" href="https://www.facebook.com/share/1AUCCG8dK5/" target="_blank">📘 Facebook</a>';
+      }
+
+      // Smart general fallback
+      return 'جی بالکل! <b>Zeno Mart</b> پر آپ کو معیاری پروڈکٹس 2 سے 4 دن میں Cash on Delivery کے ساتھ ملتی ہیں۔<br>' +
+             'مزید کسی خاص پروڈکٹ کی قیمت یا تفصیل کے لیے آپ ہمارے Daraz اسٹور یا اونر <b>Saqlain</b> سے واٹس ایپ پر رابطہ کر سکتے ہیں:<br>' +
+             '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz Store</a>' +
+             '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 WhatsApp (Saqlain)</a>';
+    }
+
+    newForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      addSmartMsg(text, 'user');
+      input.value = '';
+      setTimeout(() => {
+        addSmartMsg(generateSmartReply(text), 'bot');
+      }, 320);
+    });
+  })();
+</script>
+<!-- ==================== ZENO MART AI UPGRADE PATCH END ==================== -->
+    
   </body>
           </html>
               
