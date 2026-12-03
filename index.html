@@ -287,24 +287,24 @@
         }
       });
     </script>
-    <!-- ==================== ZENO MART AI CHATBOT START (TOP RIGHT) ==================== -->
+    <!-- ==================== ZENO MART AI CHATBOT START (SMART + OWNER + QR) ==================== -->
 <style>
   .zm-chat-fab {
     position: absolute;
-    top: 22px;
-    right: 18px;
+    top: 18px;
+    right: 16px;
     background: linear-gradient(135deg, #059669, #10b981);
     color: #ffffff;
     border: none;
     border-radius: 999px;
-    padding: 8px 13px;
+    padding: 5px 10px;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 11.5px;
+    font-size: 10.5px;
     font-weight: 700;
-    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
     cursor: pointer;
     z-index: 950;
     transition: transform 0.18s ease;
@@ -315,8 +315,8 @@
   }
 
   .zm-chat-fab-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     background: #a7f3d0;
     border-radius: 50%;
     animation: zmPulse 1.6s infinite;
@@ -329,13 +329,13 @@
 
   .zm-chat-window {
     position: fixed;
-    top: 78px;
+    top: 68px;
     right: 16px;
     left: 16px;
     max-width: 390px;
     margin: 0 auto;
-    height: 450px;
-    max-height: 78vh;
+    height: 465px;
+    max-height: 79vh;
     background: #ffffff;
     border-radius: 24px;
     border: 1px solid #e5e7eb;
@@ -360,7 +360,7 @@
   .zm-chat-header {
     background: #0f172a;
     color: #ffffff;
-    padding: 14px 16px;
+    padding: 13px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -373,16 +373,21 @@
   }
 
   .zm-chat-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #10b981;
-    color: #fff;
-    font-weight: 800;
-    font-size: 13px;
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #ffffff;
+    padding: 5px;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+  }
+
+  .zm-chat-avatar svg {
+    width: 100%;
+    height: 100%;
   }
 
   .zm-chat-bot-name {
@@ -420,11 +425,11 @@
   }
 
   .zm-msg {
-    max-width: 84%;
+    max-width: 85%;
     padding: 10px 13px;
     border-radius: 16px;
     font-size: 13px;
-    line-height: 1.48;
+    line-height: 1.5;
     word-wrap: break-word;
   }
 
@@ -443,17 +448,33 @@
     border-bottom-right-radius: 4px;
   }
 
-  .zm-msg a.zm-chat-link {
+  .zm-msg a.zm-chat-link,
+  .zm-msg button.zm-chat-action {
     display: inline-block;
     margin-top: 6px;
+    margin-right: 4px;
     padding: 5px 11px;
     background: #ecfdf5;
     color: #047857;
     border: 1px solid #a7f3d0;
     border-radius: 999px;
+    font-family: inherit;
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
+    cursor: pointer;
+  }
+
+  .zm-chat-media {
+    margin-top: 8px;
+    width: 155px;
+    height: 155px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: center top;
+    border: 2px solid #10b981;
+    display: block;
+    background: #fff;
   }
 
   .zm-quick-chips {
@@ -525,10 +546,10 @@
   }
 </style>
 
-<!-- Top-Right AI Chat Button -->
+<!-- Compact Top-Right AI Chat Button -->
 <button type="button" class="zm-chat-fab" id="zmOpenChatBtn" aria-label="Open Zeno Mart AI Assistant">
   <span class="zm-chat-fab-dot"></span>
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
   </svg>
   <span>AI Bot</span>
@@ -538,10 +559,15 @@
 <div class="zm-chat-window" id="zmChatWindow" role="dialog" aria-label="Zeno Mart Assistant">
   <div class="zm-chat-header">
     <div class="zm-chat-header-info">
-      <div class="zm-chat-avatar">ZM</div>
+      <div class="zm-chat-avatar">
+        <svg viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ZM">
+          <path d="M24 28H116L68 102H112V122H26L74 48H24V28Z" stroke="#000000" stroke-width="11" stroke-linejoin="miter"/>
+          <path d="M92 78L114 100L164 28H184V124H162V62L114 128L76 92L92 78Z" fill="#ffffff" stroke="#000000" stroke-width="11" stroke-linejoin="miter"/>
+        </svg>
+      </div>
       <div>
         <div class="zm-chat-bot-name">Zeno Mart Assistant</div>
-        <div class="zm-chat-bot-status">● Online — Instant Help</div>
+        <div class="zm-chat-bot-status">● Online — Urdu &amp; English</div>
       </div>
     </div>
     <button type="button" class="zm-chat-close-btn" id="zmCloseChatBtn" aria-label="Close Chat">✕</button>
@@ -549,20 +575,22 @@
 
   <div class="zm-chat-messages" id="zmChatMessages">
     <div class="zm-msg bot">
-      السلام علیکم! 👋 <b>Zeno Mart</b> میں خوش آمدید۔<br>
-      میں آپ کی کیا مدد کر سکتا ہوں؟ نیچے دیے گئے بٹن دبائیں یا اپنا سوال لکھیں۔
+      Welcome to <b>Zeno Mart</b>! 👋<br>
+      آپ اردو، Roman Urdu یا English میں بات کر سکتے ہیں۔ اسٹور لنکس، اونر کی تفصیل یا QR Code کے لیے نیچے بٹن دبائیں یا میسج لکھیں!
     </div>
   </div>
 
   <div class="zm-quick-chips" id="zmQuickChips">
-    <button type="button" class="zm-chip-btn" data-q="آرڈر کیسے کریں؟">🛒 آرڈر کیسے کریں؟</button>
-    <button type="button" class="zm-chip-btn" data-q="Daraz اسٹور لنک">🛍️ Daraz اسٹور</button>
-    <button type="button" class="zm-chip-btn" data-q="واٹس ایپ رابطہ">💬 واٹس ایپ رابطہ</button>
-    <button type="button" class="zm-chip-btn" data-q="ڈیلیوری کی معلومات">🚚 ڈیلیوری ٹائم</button>
+    <button type="button" class="zm-chip-btn" data-q="Store owner kon hai?">👤 Store Owner</button>
+    <button type="button" class="zm-chip-btn" data-q="Owner photo dikhao">📸 Owner Photo</button>
+    <button type="button" class="zm-chip-btn" data-q="QR code share karo">📱 QR Code</button>
+    <button type="button" class="zm-chip-btn" data-q="All links dikhao">🔗 All Links</button>
+    <button type="button" class="zm-chip-btn" data-q="Daraz store link">🛍️ Daraz</button>
+    <button type="button" class="zm-chip-btn" data-q="WhatsApp number">💬 WhatsApp</button>
   </div>
 
   <form class="zm-chat-input-row" id="zmChatForm">
-    <input type="text" class="zm-chat-input" id="zmChatInput" placeholder="اپنا سوال لکھیں..." autocomplete="off" />
+    <input type="text" class="zm-chat-input" id="zmChatInput" placeholder="Hi / Salam / اپنا سوال لکھیں..." autocomplete="off" />
     <button type="submit" class="zm-chat-send-btn" aria-label="Send">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
         <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -582,7 +610,6 @@
     const input = document.getElementById('zmChatInput');
     const chips = document.getElementById('zmQuickChips');
 
-    // Place the button inside the main card container so it aligns with Store Owner badge
     const mainCard = document.querySelector('.hub-container') || document.querySelector('main') || document.body;
     if (mainCard && mainCard !== document.body) {
       if (getComputedStyle(mainCard).position === 'static') {
@@ -608,39 +635,157 @@
       messages.scrollTop = messages.scrollHeight;
     }
 
+    // Helper to get owner image URL from page or fallback
+    function getOwnerImgSrc() {
+      const pageImg = document.querySelector('.owner-avatar-wrap img, .owner img, img[alt*="Owner" i]');
+      return pageImg ? pageImg.src : 'owner.jpg';
+    }
+
+    // Global function for opening QR or sharing from chat
+    window.zmOpenMainQr = function() {
+      const existingQrBtn = document.getElementById('openQrBtn') || document.querySelector('[id*="qr" i]');
+      if (existingQrBtn) {
+        chatWin.classList.remove('open');
+        existingQrBtn.click();
+      }
+    };
+
+    window.zmShareCardNow = async function() {
+      const url = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'ZENO MART — Official Store & Social Hub', url: url });
+        } catch (e) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        alert('Zeno Mart Card link copied: ' + url);
+      }
+    };
+
     function getReply(rawText) {
-      const q = rawText.toLowerCase();
+      const q = rawText.toLowerCase().trim();
 
-      if (q.includes('salam') || q.includes('سلام') || q.includes('hello') || q.includes('hi') || q.includes('assalam')) {
-        return 'وعلیکم السلام! 😊 میں <b>Zeno Mart</b> کا اسسٹنٹ ہوں۔ آپ کو کون سی پروڈکٹ یا معلومات چاہیے؟';
+      // 1. Hi / Hello / Hey (English & SMS style)
+      if (/^(hi+|hello+|hey+|hy+|hlo+|yo+)\b/.test(q)) {
+        return 'Hi! 👋 Welcome to <b>Zeno Mart</b>! How can I help you today?<br>آپ اردو یا Roman English میں بھی بات کر سکتے ہیں۔';
       }
+
+      // 2. Salam / Assalam o Alaikum
+      if (q.includes('salam') || q.includes('slam') || q.includes('aoa') || q.includes('سلام') || q.includes('السلام')) {
+        return 'وعلیکم السلام ورحمۃ اللہ! 😊 <b>Zeno Mart</b> میں خوش آمدید۔ بتائیں میں آپ کی کیا خدمت کر سکتا ہوں؟';
+      }
+
+      // 3. How are you / Kya haal hai
+      if (q.includes('how are you') || q.includes('kya haal') || q.includes('kia hal') || q.includes('kesy ho') || q.includes('kaise ho') || q.includes('کیسے ہو') || q.includes('کیا حال')) {
+        return 'الحمدللہ بالکل ٹھیک! 😊 آپ سنائیں کیسے ہیں؟ <b>Zeno Mart</b> کے بارے میں کوئی مدد چاہیے تو ضرور پوچھیں۔';
+      }
+
+      // 4. Thanks / Shukriya
+      if (q.includes('thank') || q.includes('thx') || q.includes('shukriya') || q.includes('shukria') || q.includes('شکریہ') || q.includes('مہربانی')) {
+        return 'You’re most welcome! 😊 کوئی اور سوال ہو تو بلا جھجک پوچھیں۔';
+      }
+
+      // 5. Bye / Allah Hafiz
+      if (q.includes('bye') || q.includes('allah hafiz') || q.includes('khuda hafiz') || q.includes('اللہ حافظ')) {
+        return 'اللہ حافظ! 👋 <b>Zeno Mart</b> وزٹ کرنے کا بہت شکریہ، پھر ملاقات ہوگی!';
+      }
+
+      // 6. Owner Photo / Picture / Tasveer
+      if (q.includes('photo') || q.includes('pic') || q.includes('picture') || q.includes('image') || q.includes('tasveer') || q.includes('تصویر') || q.includes('فوٹو') || q.includes('dp')) {
+        const imgUrl = getOwnerImgSrc();
+        return 'یہ <b>Zeno Mart</b> کے اسٹور اونر <b>Saqlain (ثقلین)</b> کی آفیشل تصویر ہے:<br>' +
+               '<img class="zm-chat-media" src="' + imgUrl + '" alt="Saqlain - Store Owner" />' +
+               '<a class="zm-chat-link" href="' + imgUrl + '" target="_blank">🔍 Full Photo Dekhein</a>';
+      }
+
+      // 7. Store Owner Name & Details (Saqlain)
+      if (q.includes('owner') || q.includes('saqlain') || q.includes('ثقلین') || q.includes('malik') || q.includes('naam') || q.includes('name') || q.includes('kon') || q.includes('کون') || q.includes('مالک') || q.includes('نام')) {
+        return '👤 <b>Zeno Mart</b> کے اسٹور اونر کا نام <b>Saqlain (ثقلین)</b> ہے۔<br>' +
+               'آپ ان سے براہِ راست واٹس ایپ (<b>0321-6728139</b>) پر بات کر سکتے ہیں:<br>' +
+               '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Chat with Saqlain →</a>';
+      }
+
+      // 8. QR Code & Share Card
+      if (q.includes('qr') || q.includes('code') || q.includes('scan') || q.includes('کیو آر') || q.includes('share') || q.includes('شیئر')) {
+        const cardUrl = encodeURIComponent(window.location.href);
+        const qrImg = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + cardUrl;
+        return '📱 یہ <b>Zeno Mart Official Card</b> کا QR Code ہے، اسے اسکین کر کے یا نیچے بٹن سے شیئر کر سکتے ہیں:<br>' +
+               '<img class="zm-chat-media" src="' + qrImg + '" alt="Zeno Mart QR Code" />' +
+               '<button type="button" class="zm-chat-action" onclick="zmShareCardNow()">📤 Share Card Link</button>' +
+               '<a class="zm-chat-link" href="' + qrImg + '" target="_blank">⬇️ Download QR</a>';
+      }
+
+      // 9. Daraz Store
       if (q.includes('daraz') || q.includes('دراز') || q.includes('shop') || q.includes('store') || q.includes('اسٹور')) {
-        return 'آپ ہمارے آفیشل <b>Daraz Store</b> سے تمام پروڈکٹس دیکھ سکتے ہیں اور کیش آن ڈیلیوری پر آرڈر کر سکتے ہیں:<br><a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Open Daraz Store →</a>';
-      }
-      if (q.includes('order') || q.includes('آرڈر') || q.includes('buy') || q.includes('خرید') || q.includes('price') || q.includes('قیمت')) {
-        return 'آرڈر کرنے کے دو آسان طریقے ہیں:<br>1️⃣ ہمارے Daraz اسٹور سے آن لائن آرڈر کریں<br>2️⃣ یا واٹس ایپ پر پروڈکٹ کا نام/تصویر بھیج کر ڈائریکٹ آرڈر بک کروائیں:<br><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Order on WhatsApp →</a>';
-      }
-      if (q.includes('whatsapp') || q.includes('واٹس') || q.includes('number') || q.includes('نمبر') || q.includes('contact') || q.includes('رابطہ') || q.includes('owner')) {
-        return 'اسٹور اونر سے براہِ راست بات کرنے کے لیے واٹس ایپ پر میسج کریں (0321-6728139):<br><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Chat on WhatsApp →</a>';
-      }
-      if (q.includes('delivery') || q.includes('ڈیلیوری') || q.includes('shipping') || q.includes('time') || q.includes('ٹائم')) {
-        return '🚚 پورے پاکستان میں ڈیلیوری دستیاب ہے۔ عام طور پر آرڈر <b>2 سے 4 کاروباری دنوں</b> میں پہنچ جاتا ہے اور <b>Cash on Delivery (COD)</b> کی سہولت موجود ہے۔';
-      }
-      if (q.includes('channel') || q.includes('چینل') || q.includes('update') || q.includes('offer') || q.includes('آفر')) {
-        return 'نئی پروڈکٹس اور ڈسکاؤنٹ آفرز سب سے پہلے دیکھنے کے لیے ہمارا واٹس ایپ چینل جوائن کریں:<br><a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 Join WhatsApp Channel →</a>';
-      }
-      if (q.includes('tiktok') || q.includes('facebook') || q.includes('instagram') || q.includes('youtube') || q.includes('social')) {
-        return 'ہمارے تمام سوشل میڈیا اکاؤنٹس <b>@zenomart.official</b> کے نام سے ہیں جہاں آپ پروڈکٹس کی اصل ویڈیوز دیکھ سکتے ہیں۔ اوپر کارڈ میں کسی بھی آئیکن پر کلک کریں!';
+        return '🛍️ <b>Zeno Mart Official Daraz Store</b> کا لنک یہ ہے، یہاں سے آپ تمام پروڈکٹس دیکھ سکتے ہیں:<br>' +
+               '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Open Daraz Store →</a>';
       }
 
-      return 'شکریہ! اس بارے میں مزید تفصیل یا فوری مدد کے لیے آپ براہِ راست ہمارے واٹس ایپ پر رابطہ کر سکتے ہیں:<br><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Ask Store Owner on WhatsApp →</a>';
+      // 10. Personal WhatsApp
+      if (q.includes('whatsapp') || q.includes('wa') || q.includes('واٹس') || q.includes('number') || q.includes('نمبر') || q.includes('contact') || q.includes('رابطہ')) {
+        return '💬 <b>Saqlain (Zeno Mart)</b> کا پرسنل واٹس ایپ نمبر <b>0321-6728139</b> ہے:<br>' +
+               '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Message on WhatsApp →</a>';
+      }
+
+      // 11. WhatsApp Channel
+      if (q.includes('channel') || q.includes('چینل') || q.includes('update') || q.includes('offer') || q.includes('آفر')) {
+        return '📢 نئی پروڈکٹس اور آفرز کے لیے ہمارا پرسنل <b>WhatsApp Channel</b> جوائن کریں:<br>' +
+               '<a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 Join WhatsApp Channel →</a>';
+      }
+
+      // 12. TikTok
+      if (q.includes('tiktok') || q.includes('ٹک ٹاک') || q.includes('tik tok')) {
+        return '🎵 ہمارا آفیشل <b>TikTok</b> اکاؤنٹ (<b>@zenomart.official</b>):<br>' +
+               '<a class="zm-chat-link" href="https://www.tiktok.com/@zenomart.official" target="_blank">🎵 Open TikTok →</a>';
+      }
+
+      // 13. Instagram
+      if (q.includes('insta') || q.includes('instagram') || q.includes('انسٹا')) {
+        return '📸 ہمارا آفیشل <b>Instagram</b> اکاؤنٹ (<b>@zenomart.official</b>):<br>' +
+               '<a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">📸 Open Instagram →</a>';
+      }
+
+      // 14. YouTube
+      if (q.includes('youtube') || q.includes('yt') || q.includes('یوٹیوب')) {
+        return '▶️ ہمارا آفیشل <b>YouTube</b> چینل (<b>@zenomart.official</b>):<br>' +
+               '<a class="zm-chat-link" href="https://www.youtube.com/@zenomart.official" target="_blank">▶️ Open YouTube →</a>';
+      }
+
+      // 15. Facebook
+      if (q.includes('facebook') || q.includes('fb') || q.includes('فیس بک')) {
+        return '📘 ہمارا آفیشل <b>Facebook</b> پیج:<br>' +
+               '<a class="zm-chat-link" href="https://www.facebook.com/share/1AUCCG8dK5/" target="_blank">📘 Open Facebook →</a>';
+      }
+
+      // 16. All Links
+      if (q.includes('link') || q.includes('all') || q.includes('social') || q.includes('لنک') || q.includes('سب')) {
+        return '🔗 <b>Zeno Mart (Owner: Saqlain)</b> کے تمام آفیشل لنکس:<br>' +
+               '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz</a>' +
+               '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 WhatsApp</a>' +
+               '<a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 Channel</a>' +
+               '<a class="zm-chat-link" href="https://www.tiktok.com/@zenomart.official" target="_blank">🎵 TikTok</a>' +
+               '<a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">📸 Instagram</a>' +
+               '<a class="zm-chat-link" href="https://www.youtube.com/@zenomart.official" target="_blank">▶️ YouTube</a>' +
+               '<a class="zm-chat-link" href="https://www.facebook.com/share/1AUCCG8dK5/" target="_blank">📘 Facebook</a>';
+      }
+
+      // 17. Order & Delivery
+      if (q.includes('order') || q.includes('آرڈر') || q.includes('buy') || q.includes('delivery') || q.includes('ڈیلیوری') || q.includes('price') || q.includes('قیمت')) {
+        return '🛒 آرڈر کرنے کے لیے آپ ہمارے <b>Daraz Store</b> سے آن لائن آرڈر کر سکتے ہیں یا اونر <b>Saqlain</b> کو واٹس ایپ پر میسج کریں۔ پورے پاکستان میں 2 سے 4 دن میں <b>Cash on Delivery</b> دستیاب ہے!<br>' +
+               '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz Store</a>' +
+               '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 WhatsApp Order</a>';
+      }
+
+      // Default Fallback
+      return 'جی ضرور! آپ مجھ سے <b>Zeno Mart</b>، اسٹور اونر <b>Saqlain (ثقلین)</b>، ان کی فوٹو، <b>QR Code</b> یا Daraz، WhatsApp، TikTok، Instagram اور YouTube کے لنکس مانگ سکتے ہیں۔<br>' +
+             '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Direct WhatsApp (Saqlain) →</a>';
     }
 
     function sendQuery(text) {
       const clean = text.trim();
       if (!clean) return;
       addMsg(clean, 'user');
-      setTimeout(() => addMsg(getReply(clean), 'bot'), 350);
+      setTimeout(() => addMsg(getReply(clean), 'bot'), 320);
     }
 
     form.addEventListener('submit', (e) => {
@@ -655,8 +800,8 @@
     });
   })();
 </script>
-<!-- ==================== ZENO MART AI CHATBOT END (TOP RIGHT) ==================== -->
-  
+<!-- ==================== ZENO MART AI CHATBOT END (SMART + OWNER + QR) ==================== -->
+          
   </body>
           </html>
               
