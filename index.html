@@ -1642,7 +1642,169 @@
 })();
 </script>
 <!-- ==================== ZENO MART AI WELCOME ROMAN ENGLISH V7 END ==================== -->
-    
+<!-- ==================== ZENO MART AI SECOND NUMBER LOGIC V8 (APPEND BELOW V7) ==================== -->
+<script>
+(function() {
+  const msgBox = document.getElementById('zmChatMessages');
+  const statusEl = document.querySelector('#zmChatWindow .zm-chat-bot-status');
+  const oldForm = document.getElementById('zmChatForm');
+  const suggestBox = document.querySelector('.zm-live-suggest');
+  if (!msgBox || !oldForm) return;
+
+  // Clone form cleanly so V8 handles owner contact & second-number state
+  const form = oldForm.cloneNode(true);
+  oldForm.parentNode.replaceChild(form, oldForm);
+  const input = form.querySelector('#zmChatInput');
+
+  let awaitingSecondNumberConsent = false;
+
+  function appendV8Bubble(html, sender) {
+    const div = document.createElement('div');
+    div.className = 'zm-msg ' + sender;
+    div.innerHTML = html;
+    msgBox.appendChild(div);
+    msgBox.scrollTop = msgBox.scrollHeight;
+  }
+
+  function getOwnerImg() {
+    const img = document.querySelector('.owner-avatar-wrap img, .owner img, img[alt*="Owner" i]');
+    return img ? img.src : 'owner.jpg';
+  }
+
+  function handleV8Reply(raw) {
+    const q = raw.toLowerCase().trim();
+
+    // STEP 2: If bot just offered the 2nd number and user says "bhej do / yes / haan / ok / dusra number"
+    if (awaitingSecondNumberConsent) {
+      if (
+        q.includes('bhej') || q.includes('send') || q.includes('haan') || q.includes('han') ||
+        q.includes('yes') || q.includes('ji') || q.includes('ok') || q.includes('okay') ||
+        q.includes('dusra') || q.includes('doosra') || q.includes('second') || q.includes('2nd') ||
+        q.includes('بھیج') || q.includes('ہاں') || q.includes('جی') || q.includes('دوسرا') || q.includes('دو')
+      ) {
+        awaitingSecondNumberConsent = false;
+        return '📱 جی ضرور! یہ اونر <b>Saqlain</b> کا دوسرا پرسنل واٹس ایپ نمبر ہے (<b>0311-6728139</b>)، اس پر ڈائریکٹ واٹس ایپ موجود ہے:<br>' +
+               '<a class="zm-chat-link" href="https://wa.me/923116728139" target="_blank">💬 Direct WhatsApp (0311-6728139) →</a>';
+      }
+      // Reset state if user asked something completely unrelated
+      awaitingSecondNumberConsent = false;
+    }
+
+    // Also allow if user explicitly asks for "dusra number" right after owner info
+    if (q.includes('dusra number') || q.includes('doosra number') || q.includes('second number') || q.includes('دوسرا نمبر')) {
+      return '📱 یہ اونر <b>Saqlain</b> کا دوسرا پرسنل واٹس ایپ نمبر ہے (<b>0311-6728139</b>):<br>' +
+             '<a class="zm-chat-link" href="https://wa.me/923116728139" target="_blank">💬 Direct WhatsApp (0311-6728139) →</a>';
+    }
+
+    // STEP 1: Owner contact / talking to owner (Sends primary WhatsApp + asks permission for 2nd number)
+    if (
+      q.includes('owner') || q.includes('saqlain') || q.includes('ثقلین') ||
+      q.includes('اونر') || q.includes('مالک') || q.includes('malik') ||
+      q.includes('whatsapp') || q.includes('wa') || q.includes('واٹس') ||
+      q.includes('contact') || q.includes('rabta') || q.includes('رابطہ') ||
+      q.includes('baat') || q.includes('بات') || q.includes('number') || q.includes('نمبر')
+    ) {
+      awaitingSecondNumberConsent = true;
+      return '👤 <b>Zeno Mart</b> کے اسٹور اونر <b>Saqlain (ثقلین)</b> سے ڈائریکٹ واٹس ایپ پر رابطہ کرنے کے لیے نیچے کلک کریں:<br>' +
+             '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Direct WhatsApp (Saqlain) →</a><br><br>' +
+             'اگر اس نمبر پر رسپانس نہ ملے تو میں اونر کا دوسرا نمبر تمہیں بھیج دوں اگر تم چاہو تو؟';
+    }
+
+    // Owner Photo
+    if (q.includes('photo') || q.includes('pic') || q.includes('picture') || q.includes('tasveer') || q.includes('تصویر') || q.includes('فوٹو') || q.includes('dp')) {
+      const src = getOwnerImg();
+      return '📸 یہ <b>Zeno Mart</b> کے اسٹور اونر <b>Saqlain (ثقلین)</b> کی پرسنل تصویر ہے:<br>' +
+             '<img class="zm-chat-media" src="' + src + '" alt="Saqlain" />' +
+             '<a class="zm-chat-link" href="' + src + '" target="_blank">🔍 مکمل تصویر دیکھیں</a>';
+    }
+
+    // Who are you?
+    if (q.includes('who are you') || q.includes('kon ho') || q.includes('kaun ho') || q.includes('aap kon') || q.includes('کون ہو')) {
+      return '🤖 میں <b>زینو مارٹ (Zeno Mart) کا آفیشل AI ایجنٹ</b> ہوں! ہم برانڈڈ، اچھی اور معیاری پروڈکٹس مناسب ریٹ پر فراہم کرتے ہیں۔';
+    }
+
+    // Greetings & Thanks
+    if (q.includes('salam') || q.includes('slam') || q.includes('aoa') || q.includes('سلام') || q.includes('السلام')) {
+      return 'وعلیکم السلام ورحمۃ اللہ! 😊 <b>Zeno Mart</b> میں خوش آمدید۔ میں آپ کی کیا مدد کر سکتا ہوں؟';
+    }
+    if (/^(hi+|hello+|hey+|hy+|hlo+)\b/.test(q)) {
+      return 'Assalam-o-Alaikum! 👋 Welcome to <b>Zeno Mart</b> Store. Hum aap ki kya madad kar sakte hain?';
+    }
+    if (q.includes('thank') || q.includes('shukriya') || q.includes('shukria') || q.includes('شکریہ')) {
+      return 'آپ کا بہت شکریہ! 😊 ہمارے آفیشل اکاؤنٹس ضرور چیک کریں اور کوئی بھی سوال ہو تو ضرور پوچھیں۔';
+    }
+
+    // Delivery Time
+    if (q.includes('kab') || q.includes('aya ga') || q.includes('aayega') || q.includes('deliver') || q.includes('ڈیلیوری') || q.includes('kitne din') || q.includes('کتنے دن') || q.includes('time') || q.includes('ٹائم')) {
+      return '🚚 <b>آرڈر اور ڈیلیوری کی تفصیلات:</b><br>' +
+             '• پورے پاکستان میں آرڈر عام طور پر <b>2 سے 4 کاروباری دنوں</b> میں پہنچ جاتا ہے۔<br>' +
+             '• <b>Cash on Delivery (COD)</b> کی سہولت موجود ہے۔<br>' +
+             '• آرڈر کی اپڈیٹ کے لیے اونر سے واٹس ایپ پر رابطہ کریں:<br>' +
+             '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 WhatsApp پر رابطہ کریں</a>';
+    }
+
+    // How & Where to Order
+    if (q.includes('order') || q.includes('oder') || q.includes('آرڈر') || q.includes('kahan se') || q.includes('کہاں سے') || q.includes('kaise') || q.includes('کیسے') || q.includes('buy') || q.includes('خرید')) {
+      return '🛒 <b>آرڈر کرنے کا مکمل طریقہ:</b><br>' +
+             '1️⃣ آپ ہماری <b>Daraz ایپ</b> اور آفیشل سوشل اکاؤنٹس وزٹ کر کے وہاں پروڈکٹس کی ویڈیوز دیکھ سکتے ہیں اور پسند آنے پر آرڈر کر سکتے ہیں۔<br>' +
+             '2️⃣ یا ڈائریکٹ ہمارے اونر سے <b>WhatsApp</b> پر رابطہ کر کے آرڈر بک کروا سکتے ہیں:<br>' +
+             '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz ایپ پر جائیں</a>' +
+             '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 اونر سے WhatsApp پر رابطہ کریں</a>';
+    }
+
+    // Products, Brand, Quality & Rate
+    if (q.includes('product') || q.includes('پروڈکٹ') || q.includes('brand') || q.includes('برانڈ') || q.includes('quality') || q.includes('معیار') || q.includes('rate') || q.includes('ریٹ') || q.includes('price') || q.includes('قیمت')) {
+      return '⭐ <b>Zeno Mart کی پروڈکٹس اور معیار:</b><br>' +
+             '• ہم برانڈڈ، اچھی اور معیاری پروڈکٹس سیل کرتے ہیں اور ہمارا ریٹ مناسب ہوتا ہے۔<br>' +
+             '• پروڈکٹس کی اصل ویڈیوز دیکھنے کے لیے ہمارے آفیشل اکاؤنٹس اور Daraz اسٹور چیک کریں:<br>' +
+             '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz Store چیک کریں</a>' +
+             '<a class="zm-chat-link" href="https://www.tiktok.com/@zenomart.official" target="_blank">🎥 ویڈیوز دیکھیں</a>';
+    }
+
+    // WhatsApp Channel & Updates
+    if (q.includes('channel') || q.includes('چینل') || q.includes('update') || q.includes('اپ ڈیٹ') || q.includes('اپڈیٹ')) {
+      return '📢 ہماری نئی اپڈیٹس اور پروڈکٹس دیکھنے کے لیے ہمارا آفیشل <b>WhatsApp Channel</b> جوائن کر لیں:<br>' +
+             '<a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 WhatsApp Channel جوائن کریں →</a>';
+    }
+
+    // QR Code
+    if (q.includes('qr') || q.includes('code') || q.includes('scan') || q.includes('کیو آر') || q.includes('share') || q.includes('شیئر')) {
+      const url = encodeURIComponent(window.location.href);
+      const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=' + url;
+      return '📱 یہ <b>Zeno Mart</b> کا آفیشل QR Code ہے:<br>' +
+             '<img class="zm-chat-media" src="' + qr + '" alt="QR Code" />' +
+             '<button type="button" class="zm-chat-action" onclick="zmShareCardNow()">📤 کارڈ شیئر کریں</button>' +
+             '<a class="zm-chat-link" href="' + qr + '" target="_blank">⬇️ QR ڈاؤن لوڈ کریں</a>';
+    }
+
+    // Daraz & Social Links
+    if (q.includes('daraz') || q.includes('دراز')) {
+      return '🛍️ آفیشل <b>Daraz Store</b>:<br><a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Open Daraz Store →</a>';
+    }
+    if (q.includes('tiktok') || q.includes('ٹک ٹاک') || q.includes('video') || q.includes('ویڈیو')) {
+      return '🎥 پروڈکٹس کی ویڈیوز دیکھنے کے لیے ہمارے سوشل اکاؤنٹس وزٹ کریں:<br>' +
+             '<a class="zm-chat-link" href="https://www.tiktok.com/@zenomart.official" target="_blank">🎵 TikTok</a>' +
+             '<a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">📸 Instagram</a>' +
+             '<a class="zm-chat-link" href="https://www.youtube.com/@zenomart.official" target="_blank">▶️ YouTube</a>';
+    }
+    if (q.includes('insta') || q.includes('instagram') || q.includes('انسٹا')) {
+      return '📸 آفیشل <b>Instagram</b>:<br><a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">📸 Open Instagram →</a>';
+    }
+    if (q.includes('youtube') || q.includes('yt') || q.includes('یوٹیوب')) {
+      return '▶️ آفیشل <b>YouTube</b>:<br><a class="zm-chat-link" href="https://www.youtube.com/@zenomart.official" target="_blank">▶️ Open YouTube →</a>';
+    }
+    if (q.includes('facebook') || q.includes('fb') || q.includes('فیس بک')) {
+      return '📘 آفیشل <b>Facebook</b>:<br><a class="zm-chat-link" href="https://www.facebook.com/share/1AUCCG8dK5/" target="_blank">📘 Open Facebook →</a>';
+    }
+    if (q.includes('link') || q.includes('لنک') || q.includes('account') || q.includes('اکاؤنٹ') || q.includes('all') || q.includes('سب') || q.includes('social')) {
+      return '🔗 ہمارے تمام آفیشل اکاؤنٹس چیک کریں:<br>' +
+             '<a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Daraz Store</a>' +
+             '<a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Direct WhatsApp</a>' +
+             '<a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 WhatsApp Channel</a>' +
+             '<a class="zm-chat-link" href="https://www.facebook.com/share/1AUCCG8dK5/" target="_blank">📘 Facebook</a>' +
+             '<a class="zm-chat-link" href="https://www.instagram.com/zenomart.official/" target="_blank">📸 Instagram</a>' +
+             '<a class="zm-chat-link" href="
+  
   </body>
           </html>
               
