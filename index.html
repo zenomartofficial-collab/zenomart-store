@@ -1826,6 +1826,31 @@
 })();
 </script>
 <!-- ==================== ZENO MART WHATSAPP PHOTO + DIGITAL CARD V13 END ==================== -->
+<!-- ==================== ZENO MART WHATSAPP LINK & TEXT FIX V14 (APPEND AT BOTTOM) ==================== -->
+<script>
+(function() {
+  const siteUrl = window.location.origin;
+  const msgText = siteUrl + "\nZeno Mart Digital Card\nالسلام علیکم";
+  const encodedMsg = encodeURIComponent(msgText);
+
+  function forceUpdateAllWaLinks() {
+    document.querySelectorAll('a').forEach(a => {
+      const href = a.getAttribute('href') || '';
+      if (href.includes('wa.me') || href.includes('whatsapp.com/send')) {
+        const phone = href.includes('923116728139') ? '923116728139' : '923216728139';
+        // Use api.whatsapp.com/send which preserves text & link preview reliably on Android/iOS
+        a.setAttribute('href', 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + encodedMsg);
+        a.setAttribute('target', '_blank');
+      }
+    });
+  }
+
+  // Run immediately and whenever new chat messages appear
+  forceUpdateAllWaLinks();
+  setInterval(forceUpdateAllWaLinks, 800);
+})();
+</script>
+<!-- ==================== ZENO MART WHATSAPP LINK & TEXT FIX V14 END ==================== -->
     
   </body>
           </html>
