@@ -1851,6 +1851,91 @@
 })();
 </script>
 <!-- ==================== ZENO MART WHATSAPP LINK & TEXT FIX V14 END ==================== -->
+<!-- ==================== ZENO MART ROUNDED LOGO PREVIEW & ISLAMIC EMOJI V15 (APPEND AT BOTTOM) ==================== -->
+<script>
+(function() {
+  // Helper to draw a smooth rounded rectangle on canvas
+  function drawRoundedRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
+  // 1. Generate a compact, rounded-corner ZM logo badge with clean padding
+  const canvas = document.createElement('canvas');
+  canvas.width = 600;
+  canvas.height = 600;
+  const ctx = canvas.getContext('2d');
+
+  // Outer transparent/soft background
+  ctx.clearRect(0, 0, 600, 600);
+
+  // Soft white rounded card with smooth corners (radius: 110px)
+  ctx.save();
+  drawRoundedRect(ctx, 36, 36, 528, 528, 110);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#d1d5db';
+  ctx.stroke();
+  ctx.clip();
+
+  // Centered, clean ZM letters
+  ctx.fillStyle = '#0f172a';
+  ctx.font = '800 175px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('ZM', 300, 272);
+
+  // Brand name below
+  ctx.fillStyle = '#059669';
+  ctx.font = '700 34px Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.fillText('ZENO MART', 300, 412);
+  ctx.restore();
+
+  const roundedLogoDataUrl = canvas.toDataURL('image/png');
+
+  // Update og:image & twitter:image meta tags
+  ['meta[property="og:image"]', 'meta[name="twitter:image"]'].forEach(selector => {
+    let tag = document.querySelector(selector);
+    if (!tag) {
+      tag = document.createElement('meta');
+      if (selector.includes('og:')) tag.setAttribute('property', 'og:image');
+      else tag.setAttribute('name', 'twitter:image');
+      document.head.appendChild(tag);
+    }
+    tag.setAttribute('content', roundedLogoDataUrl);
+  });
+
+  // 2. Update WhatsApp auto-message with Islamic emoji next to Assalam-o-Alaikum
+  const siteUrl = window.location.origin;
+  const msgText = siteUrl + "\nZeno Mart Digital Card\nالسلام علیکم 🌙✨";
+  const encodedMsg = encodeURIComponent(msgText);
+
+  function applyV15WaLinks() {
+    document.querySelectorAll('a').forEach(a => {
+      const href = a.getAttribute('href') || '';
+      if (href.includes('wa.me') || href.includes('whatsapp.com/send')) {
+        const phone = href.includes('923116728139') ? '923116728139' : '923216728139';
+        a.setAttribute('href', 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + encodedMsg);
+        a.setAttribute('target', '_blank');
+      }
+    });
+  }
+
+  applyV15WaLinks();
+  setInterval(applyV15WaLinks, 700);
+})();
+</script>
+<!-- ==================== ZENO MART ROUNDED LOGO PREVIEW & ISLAMIC EMOJI V15 END ==================== -->
     
   </body>
           </html>
