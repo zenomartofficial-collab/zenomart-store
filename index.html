@@ -287,6 +287,376 @@
         }
       });
     </script>
+    <!-- ==================== ZENO MART AI CHATBOT START (TOP RIGHT) ==================== -->
+<style>
+  .zm-chat-fab {
+    position: absolute;
+    top: 22px;
+    right: 18px;
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: #ffffff;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+    cursor: pointer;
+    z-index: 950;
+    transition: transform 0.18s ease;
+  }
+
+  .zm-chat-fab:active {
+    transform: scale(0.95);
+  }
+
+  .zm-chat-fab-dot {
+    width: 7px;
+    height: 7px;
+    background: #a7f3d0;
+    border-radius: 50%;
+    animation: zmPulse 1.6s infinite;
+  }
+
+  @keyframes zmPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.7; }
+  }
+
+  .zm-chat-window {
+    position: fixed;
+    top: 78px;
+    right: 16px;
+    left: 16px;
+    max-width: 390px;
+    margin: 0 auto;
+    height: 450px;
+    max-height: 78vh;
+    background: #ffffff;
+    border-radius: 24px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    z-index: 9600;
+  }
+
+  .zm-chat-window.open {
+    display: flex;
+    animation: zmSlideDown 0.22s ease;
+  }
+
+  @keyframes zmSlideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .zm-chat-header {
+    background: #0f172a;
+    color: #ffffff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .zm-chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .zm-chat-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #10b981;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .zm-chat-bot-name {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .zm-chat-bot-status {
+    font-size: 11px;
+    color: #6ee7b7;
+  }
+
+  .zm-chat-close-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .zm-chat-messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .zm-msg {
+    max-width: 84%;
+    padding: 10px 13px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.48;
+    word-wrap: break-word;
+  }
+
+  .zm-msg.bot {
+    align-self: flex-start;
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+    border-bottom-left-radius: 4px;
+  }
+
+  .zm-msg.user {
+    align-self: flex-end;
+    background: #0f172a;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .zm-msg a.zm-chat-link {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 5px 11px;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .zm-quick-chips {
+    padding: 8px 12px;
+    background: #ffffff;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .zm-quick-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .zm-chip-btn {
+    white-space: nowrap;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #f9fafb;
+    color: #111827;
+    font-family: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .zm-chip-btn:active {
+    background: #ecfdf5;
+    border-color: #10b981;
+  }
+
+  .zm-chat-input-row {
+    padding: 10px 12px;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    gap: 8px;
+  }
+
+  .zm-chat-input {
+    flex: 1;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .zm-chat-input:focus {
+    border-color: #10b981;
+  }
+
+  .zm-chat-send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: #10b981;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+</style>
+
+<!-- Top-Right AI Chat Button -->
+<button type="button" class="zm-chat-fab" id="zmOpenChatBtn" aria-label="Open Zeno Mart AI Assistant">
+  <span class="zm-chat-fab-dot"></span>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  </svg>
+  <span>AI Bot</span>
+</button>
+
+<!-- Zeno Mart Chatbot Window -->
+<div class="zm-chat-window" id="zmChatWindow" role="dialog" aria-label="Zeno Mart Assistant">
+  <div class="zm-chat-header">
+    <div class="zm-chat-header-info">
+      <div class="zm-chat-avatar">ZM</div>
+      <div>
+        <div class="zm-chat-bot-name">Zeno Mart Assistant</div>
+        <div class="zm-chat-bot-status">● Online — Instant Help</div>
+      </div>
+    </div>
+    <button type="button" class="zm-chat-close-btn" id="zmCloseChatBtn" aria-label="Close Chat">✕</button>
+  </div>
+
+  <div class="zm-chat-messages" id="zmChatMessages">
+    <div class="zm-msg bot">
+      السلام علیکم! 👋 <b>Zeno Mart</b> میں خوش آمدید۔<br>
+      میں آپ کی کیا مدد کر سکتا ہوں؟ نیچے دیے گئے بٹن دبائیں یا اپنا سوال لکھیں۔
+    </div>
+  </div>
+
+  <div class="zm-quick-chips" id="zmQuickChips">
+    <button type="button" class="zm-chip-btn" data-q="آرڈر کیسے کریں؟">🛒 آرڈر کیسے کریں؟</button>
+    <button type="button" class="zm-chip-btn" data-q="Daraz اسٹور لنک">🛍️ Daraz اسٹور</button>
+    <button type="button" class="zm-chip-btn" data-q="واٹس ایپ رابطہ">💬 واٹس ایپ رابطہ</button>
+    <button type="button" class="zm-chip-btn" data-q="ڈیلیوری کی معلومات">🚚 ڈیلیوری ٹائم</button>
+  </div>
+
+  <form class="zm-chat-input-row" id="zmChatForm">
+    <input type="text" class="zm-chat-input" id="zmChatInput" placeholder="اپنا سوال لکھیں..." autocomplete="off" />
+    <button type="submit" class="zm-chat-send-btn" aria-label="Send">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </form>
+</div>
+
+<script>
+  (function() {
+    const openBtn = document.getElementById('zmOpenChatBtn');
+    const closeBtn = document.getElementById('zmCloseChatBtn');
+    const chatWin = document.getElementById('zmChatWindow');
+    const messages = document.getElementById('zmChatMessages');
+    const form = document.getElementById('zmChatForm');
+    const input = document.getElementById('zmChatInput');
+    const chips = document.getElementById('zmQuickChips');
+
+    // Place the button inside the main card container so it aligns with Store Owner badge
+    const mainCard = document.querySelector('.hub-container') || document.querySelector('main') || document.body;
+    if (mainCard && mainCard !== document.body) {
+      if (getComputedStyle(mainCard).position === 'static') {
+        mainCard.style.position = 'relative';
+      }
+      mainCard.appendChild(openBtn);
+    }
+
+    openBtn.addEventListener('click', () => {
+      chatWin.classList.add('open');
+      input.focus();
+    });
+
+    closeBtn.addEventListener('click', () => {
+      chatWin.classList.remove('open');
+    });
+
+    function addMsg(html, sender) {
+      const div = document.createElement('div');
+      div.className = 'zm-msg ' + sender;
+      div.innerHTML = html;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function getReply(rawText) {
+      const q = rawText.toLowerCase();
+
+      if (q.includes('salam') || q.includes('سلام') || q.includes('hello') || q.includes('hi') || q.includes('assalam')) {
+        return 'وعلیکم السلام! 😊 میں <b>Zeno Mart</b> کا اسسٹنٹ ہوں۔ آپ کو کون سی پروڈکٹ یا معلومات چاہیے؟';
+      }
+      if (q.includes('daraz') || q.includes('دراز') || q.includes('shop') || q.includes('store') || q.includes('اسٹور')) {
+        return 'آپ ہمارے آفیشل <b>Daraz Store</b> سے تمام پروڈکٹس دیکھ سکتے ہیں اور کیش آن ڈیلیوری پر آرڈر کر سکتے ہیں:<br><a class="zm-chat-link" href="https://s.daraz.pk/s.2Rmac" target="_blank">🛍️ Open Daraz Store →</a>';
+      }
+      if (q.includes('order') || q.includes('آرڈر') || q.includes('buy') || q.includes('خرید') || q.includes('price') || q.includes('قیمت')) {
+        return 'آرڈر کرنے کے دو آسان طریقے ہیں:<br>1️⃣ ہمارے Daraz اسٹور سے آن لائن آرڈر کریں<br>2️⃣ یا واٹس ایپ پر پروڈکٹ کا نام/تصویر بھیج کر ڈائریکٹ آرڈر بک کروائیں:<br><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Order on WhatsApp →</a>';
+      }
+      if (q.includes('whatsapp') || q.includes('واٹس') || q.includes('number') || q.includes('نمبر') || q.includes('contact') || q.includes('رابطہ') || q.includes('owner')) {
+        return 'اسٹور اونر سے براہِ راست بات کرنے کے لیے واٹس ایپ پر میسج کریں (0321-6728139):<br><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Chat on WhatsApp →</a>';
+      }
+      if (q.includes('delivery') || q.includes('ڈیلیوری') || q.includes('shipping') || q.includes('time') || q.includes('ٹائم')) {
+        return '🚚 پورے پاکستان میں ڈیلیوری دستیاب ہے۔ عام طور پر آرڈر <b>2 سے 4 کاروباری دنوں</b> میں پہنچ جاتا ہے اور <b>Cash on Delivery (COD)</b> کی سہولت موجود ہے۔';
+      }
+      if (q.includes('channel') || q.includes('چینل') || q.includes('update') || q.includes('offer') || q.includes('آفر')) {
+        return 'نئی پروڈکٹس اور ڈسکاؤنٹ آفرز سب سے پہلے دیکھنے کے لیے ہمارا واٹس ایپ چینل جوائن کریں:<br><a class="zm-chat-link" href="https://whatsapp.com/channel/0029Vb9Ox7HD38CaPxEYpQ0k" target="_blank">📢 Join WhatsApp Channel →</a>';
+      }
+      if (q.includes('tiktok') || q.includes('facebook') || q.includes('instagram') || q.includes('youtube') || q.includes('social')) {
+        return 'ہمارے تمام سوشل میڈیا اکاؤنٹس <b>@zenomart.official</b> کے نام سے ہیں جہاں آپ پروڈکٹس کی اصل ویڈیوز دیکھ سکتے ہیں۔ اوپر کارڈ میں کسی بھی آئیکن پر کلک کریں!';
+      }
+
+      return 'شکریہ! اس بارے میں مزید تفصیل یا فوری مدد کے لیے آپ براہِ راست ہمارے واٹس ایپ پر رابطہ کر سکتے ہیں:<br><a class="zm-chat-link" href="https://wa.me/923216728139" target="_blank">💬 Ask Store Owner on WhatsApp →</a>';
+    }
+
+    function sendQuery(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      addMsg(clean, 'user');
+      setTimeout(() => addMsg(getReply(clean), 'bot'), 350);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendQuery(input.value);
+      input.value = '';
+    });
+
+    chips.addEventListener('click', (e) => {
+      const btn = e.target.closest('.zm-chip-btn');
+      if (btn) sendQuery(btn.getAttribute('data-q'));
+    });
+  })();
+</script>
+<!-- ==================== ZENO MART AI CHATBOT END (TOP RIGHT) ==================== -->
+  
   </body>
           </html>
               
