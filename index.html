@@ -1936,7 +1936,130 @@
 })();
 </script>
 <!-- ==================== ZENO MART ROUNDED LOGO PREVIEW & ISLAMIC EMOJI V15 END ==================== -->
-    
+<!-- ==================== ZENO MART CARD ORDER & YOUTUBE FIX START ==================== -->
+<style>
+  .zm-grid-store-icon {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    background: #ffffff !important;
+    border: 1.5px solid #e5e7eb !important;
+    padding: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+    margin: 0 auto !important;
+  }
+
+  .zm-grid-store-icon img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  .link-grid .link-card.youtube,
+  [class*="link-grid"] [class*="youtube"] {
+    grid-column: auto !important;
+    width: auto !important;
+  }
+
+  .link-grid .link-card.youtube .service-icon,
+  .link-grid .link-card.youtube svg,
+  [class*="link-grid"] [class*="youtube"] svg {
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+  }
+</style>
+
+<script>
+  (function () {
+    const STORE_URL = "https://zenomart-store.base44.app/";
+    const LOGO_SRC = "/img/zeno-mark.png";
+
+    function createZenoStoreCard(templateCard) {
+      const card = document.createElement("a");
+      card.href = STORE_URL;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.id = "zm-injected-store-card";
+      card.setAttribute("aria-label", "Open Zeno Store (opens in a new tab)");
+
+      if (templateCard) {
+        card.className = Array.from(templateCard.classList)
+          .filter((c) => c !== "daraz" && c !== "whatsapp" && c !== "youtube")
+          .concat("zeno-store")
+          .join(" ");
+
+        card.innerHTML = templateCard.innerHTML;
+
+        const nameEl = card.querySelector(".service-name");
+        const detailEl = card.querySelector(".service-detail");
+        const actionEl = card.querySelector(".service-action");
+        const iconEl = card.querySelector(".service-icon, svg");
+
+        if (nameEl) nameEl.textContent = "Zeno Store";
+        if (detailEl) detailEl.textContent = "Official Store";
+        if (actionEl) actionEl.innerHTML = 'Shop Now <span aria-hidden="true">→</span>';
+
+        const logoWrap = document.createElement("span");
+        logoWrap.className = "service-icon zm-grid-store-icon";
+        logoWrap.setAttribute("aria-hidden", "true");
+        logoWrap.innerHTML = `<img src="${LOGO_SRC}" alt="Zeno Store Logo" />`;
+
+        if (iconEl && iconEl.parentNode) {
+          iconEl.parentNode.replaceChild(logoWrap, iconEl);
+        } else {
+          card.prepend(logoWrap);
+        }
+      } else {
+        card.className = "link-card zeno-store";
+        card.innerHTML = `
+          <span class="link-corner" aria-hidden="true">↗</span>
+          <span class="service-icon zm-grid-store-icon" aria-hidden="true">
+            <img src="${LOGO_SRC}" alt="Zeno Store Logo" />
+          </span>
+          <span class="service-name">Zeno Store</span>
+          <span class="service-detail">Official Store</span>
+          <span class="service-action">Shop Now <span aria-hidden="true">→</span></span>
+        `;
+      }
+
+      return card;
+    }
+
+    function applyCardLayout() {
+      const grid = document.querySelector(".link-grid");
+      if (!grid) return;
+
+      const cards = Array.from(grid.children);
+      if (cards.length === 0) return;
+
+      const darazCard = cards.find(
+        (el) =>
+          el.classList.contains("daraz") ||
+          (el.getAttribute("href") || "").toLowerCase().includes("daraz")
+      );
+
+      let storeCard = document.getElementById("zm-injected-store-card");
+      if (!storeCard) {
+        storeCard = createZenoStoreCard(darazCard || cards[0]);
+      }
+
+      const currentChildren = Array.from(grid.children).filter((el) => el !== storeCard);
+
+      // Put Zeno Store at 2nd position (index 1)
+      if (currentChildren.length >= 1) {
+        grid.insertBefore(storeCard, currentChildren[1]);
+      } else {
+        grid.appendChild(storeCard);
+      }
+
+      // Ensure Daraz is at 3rd position (index 
+  
   </body>
           </html>
               
