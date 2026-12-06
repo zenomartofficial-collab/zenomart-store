@@ -12,6 +12,9 @@
     <meta property="og:description" content="Shop Zeno Mart and find its social accounts in one shareable digital business card." />
     <link rel="icon" type="image/png" href="/img/zeno-mark.png" />
     <style>
+      .business-card {
+        position: relative;
+      }
       .owner {
         display: flex !important;
         flex-direction: column !important;
@@ -83,6 +86,27 @@
         object-fit: contain;
         display: block;
       }
+      /* YouTube card same size & icon scale as normal cards */
+      .link-grid .link-card.youtube {
+        grid-column: auto !important;
+      }
+      .link-grid .link-card.youtube .service-icon {
+        width: 48px !important;
+        height: 48px !important;
+      }
+      /* Keep SHARE CARD and QR Code side by side */
+      .card-actions {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+      }
+      .card-actions .card-button {
+        flex: 1 1 0 !important;
+        width: auto !important;
+        min-width: 0 !important;
+      }
     </style>
   </head>
   <body>
@@ -147,6 +171,11 @@
     </svg>
 
     <main class="business-card" aria-labelledby="brand-name">
+      <button type="button" class="zm-chat-fab" id="zmChatFab" aria-label="Open Zeno Mart AI Bot">
+        <span class="zm-chat-fab-dot" aria-hidden="true"></span>
+        <span>AI Bot</span>
+      </button>
+
       <header class="brand">
         <div class="brand-visuals">
           <div class="owner">
@@ -177,18 +206,18 @@
             <span class="service-action">Message <span aria-hidden="true">→</span></span>
           </a>
 
-          <!-- 2nd (New Official Store Link with ZM Logo) -->
+          <!-- 2nd (Official Store in English with ZM Logo) -->
           <a class="link-card store" href="https://zenomart-store.base44.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Zeno Mart Official Store (opens in a new tab)">
             <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
             <span class="service-icon zm-store-icon" aria-hidden="true">
               <img src="/img/zeno-mark.png" alt="ZM Logo" />
             </span>
-            <span class="service-name">آفیشل سٹور</span>
-            <span class="service-detail">Official Store</span>
+            <span class="service-name">Official Store</span>
+            <span class="service-detail">Zeno Mart Web</span>
             <span class="service-action">Shop Now <span aria-hidden="true">→</span></span>
           </a>
 
-          <!-- 3rd (Moved Daraz here from 2nd) -->
+          <!-- 3rd (Daraz moved from 2nd to 3rd) -->
           <a class="link-card daraz" href="https://s.daraz.pk/s.2i6vE" target="_blank" rel="noopener noreferrer" aria-label="Search Daraz for Zeno Mart (opens in a new tab)">
             <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
             <svg class="service-icon" aria-hidden="true"><use href="#icon-daraz" /></svg>
@@ -233,7 +262,7 @@
             <span class="service-action">Follow <span aria-hidden="true">→</span></span>
           </a>
 
-          <!-- 8th -->
+          <!-- 8th (YouTube same compact icon size) -->
           <a class="link-card youtube" href="https://www.youtube.com/@zenomart.official" target="_blank" rel="noopener noreferrer">
             <span class="link-corner" aria-hidden="true"><svg><use href="#icon-up-right" /></svg></span>
             <svg class="service-icon" aria-hidden="true"><use href="#icon-youtube" /></svg>
@@ -329,132 +358,66 @@
         }
       });
     </script>
+
     <!-- ==================== ZENO MART AI CHATBOT START (SMART + OWNER + QR) ==================== -->
-<style>
-  .zm-chat-fab {
-    position: absolute;
-    top: 18px;
-    right: 16px;
-    background: linear-gradient(135deg, #059669, #10b981);
-    color: #ffffff;
-    border: none;
-    border-radius: 999px;
-    padding: 5px 10px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 10.5px;
-    font-weight: 700;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
-    cursor: pointer;
-    z-index: 950;
-    transition: transform 0.18s ease;
-  }
+    <style>
+      .zm-chat-fab {
+        position: absolute;
+        top: 18px;
+        right: 16px;
+        background: linear-gradient(135deg, #059669, #10b981);
+        color: #ffffff;
+        border: none;
+        border-radius: 999px;
+        padding: 5px 10px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28);
+        cursor: pointer;
+        z-index: 950;
+        transition: transform 0.18s ease;
+      }
 
-  .zm-chat-fab:active {
-    transform: scale(0.95);
-  }
+      .zm-chat-fab:active {
+        transform: scale(0.95);
+      }
 
-  .zm-chat-fab-dot {
-    width: 6px;
-    height: 6px;
-    background: #a7f3d0;
-    border-radius: 50%;
-    animation: zmPulse 1.6s infinite;
-  }
+      .zm-chat-fab-dot {
+        width: 6px;
+        height: 6px;
+        background: #a7f3d0;
+        border-radius: 50%;
+        animation: zmPulse 1.6s infinite;
+      }
 
-  @keyframes zmPulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.35); opacity: 0.7; }
-  }
+      @keyframes zmPulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.35); opacity: 0.7; }
+      }
 
-  .zm-chat-window {
-    position: fixed;
-    top: 68px;
-    right: 16px;
-    left: 16px;
-    max-width: 390px;
-    margin: 0 auto;
-    height: 465px;
-    max-height: 79vh;
-    background: #ffffff;
-    border-radius: 24px;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    z-index: 9600;
-  }
+      .zm-chat-window {
+        position: fixed;
+        top: 68px;
+        right: 16px;
+        left: 16px;
+        max-width: 390px;
+        margin: 0 auto;
+        height: 465px;
+        max-height: 79vh;
+        background: #ffffff;
+        border-radius: 24px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        z-index: 9600;
+      }
 
-  .zm-chat-window.open {
-    display: flex;
-    animation: zmSlideDown 0.22s ease;
-  }
-
-  @keyframes zmSlideDown {
-    from { opacity: 0; transform: translateY(-12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .zm-chat-header {
-    background: #0f172a;
-    color: #ffffff;
-    padding: 13px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .zm-chat-header-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .zm-chat-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    background: #ffffff;
-    padding: 5px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    flex-shrink: 0;
-  }
-
-  .zm-chat-avatar svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  .zm-chat-bot-name {
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .zm-chat-bot-status {
-    font-size: 11px;
-    color: #6ee7b7;
-  }
-
-  .zm-chat-close-btn {
-    background: rgba(255, 255, 255, 0.12);
-    border: none;
-    color: #fff;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    font-size: 16px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .zm-chat-messages {
-  
+      .zm-chat-window.open {
+        display: 
